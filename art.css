@@ -21,17 +21,17 @@ body.art-mode {
   background-color: var(--bg-color);
 }
 
-/* Ambient Radial Glow */
+/* Ambient Radial Vignette (Strict S=0 Monochrome Studio Lighting) */
 .gallery-ambient {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  background: radial-gradient(circle at 50% 48%, rgba(34, 70, 30, 0.22) 0%, rgba(10, 11, 14, 0.98) 72%);
+  background: radial-gradient(circle at 50% 45%, rgba(28, 28, 28, 0.55) 0%, rgba(7, 7, 7, 1) 74%);
 }
 
 [data-theme="light"] .gallery-ambient {
-  background: radial-gradient(circle at 50% 48%, rgba(34, 70, 30, 0.10) 0%, rgba(246, 247, 249, 0.98) 72%);
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 1) 0%, rgba(238, 238, 238, 1) 74%);
 }
 
 /* Top Navigation (Minimal, Non-Intrusive) */

@@ -60,9 +60,10 @@
             y: r * blockSize,
             dx: (Math.random() - 0.5) * 40 * dpr,
             dy: (Math.random() - 0.5) * 8 * dpr,
-            hue: Math.random() > 0.5 ? 160 : 340, // Emerald vs Neon Magenta
+            isAccent: Math.random() > 0.9, // Rare tactical green codec hit (10%)
+            luma: Math.random() > 0.45 ? 240 : 128,
             size: blockSize,
-            alpha: 0.7 + Math.random() * 0.3
+            alpha: 0.65 + Math.random() * 0.3
           });
         }
       }
@@ -84,11 +85,13 @@
 
         if (currentAlpha <= 0.01) continue;
 
-        // Subtle chromatic split on snap
-        ctx.fillStyle = `hsla(${b.hue}, 85%, 60%, ${currentAlpha * 0.4})`;
+        // Monochrome luma split with sparse tactical green accent
+        ctx.fillStyle = b.isAccent
+          ? `rgba(34, 70, 30, ${currentAlpha * 0.55})`
+          : `rgba(${b.luma}, ${b.luma}, ${b.luma}, ${currentAlpha * 0.22})`;
         ctx.fillRect(settleX - 2 * dpr, settleY, b.size, b.size);
 
-        ctx.fillStyle = `hsla(${b.hue === 160 ? 340 : 160}, 85%, 60%, ${currentAlpha * 0.3})`;
+        ctx.fillStyle = `rgba(18, 18, 18, ${currentAlpha * 0.35})`;
         ctx.fillRect(settleX + 2 * dpr, settleY, b.size, b.size);
       }
 
@@ -160,7 +163,7 @@
         }
       }
 
-      // Phase 2: Macroblock tearing & RGB Channel Dislocation (100 - 380ms)
+      // Phase 2: Macroblock tearing & Monochrome Luma Dislocation (100 - 380ms)
       const activeBlocks = Math.floor(cols * rows * (0.2 + progress * 0.6));
       for (let i = 0; i < activeBlocks; i++) {
         const c = Math.floor(Math.random() * cols);
@@ -169,17 +172,19 @@
         const by = r * blockSize;
         const jitterX = (Math.random() - 0.5) * 80 * dpr * progress;
 
-        // Red/Magenta Channel Dislocation (Negative X Shift)
-        ctx.fillStyle = `rgba(255, 0, 85, ${0.45 * progress})`;
-        ctx.fillRect(bx + jitterX - 12 * dpr, by, blockSize, blockSize);
+        // Bright Silver Luma Shift (Negative X Shift)
+        ctx.fillStyle = `rgba(242, 242, 242, ${0.26 * progress})`;
+        ctx.fillRect(bx + jitterX - 10 * dpr, by, blockSize, blockSize);
 
-        // Blue/Cyan Channel Dislocation (Positive X Shift)
-        ctx.fillStyle = `rgba(0, 240, 255, ${0.45 * progress})`;
-        ctx.fillRect(bx + jitterX + 12 * dpr, by, blockSize, blockSize);
+        // Deep Charcoal Luma Shift (Positive X Shift)
+        ctx.fillStyle = `rgba(24, 24, 24, ${0.55 * progress})`;
+        ctx.fillRect(bx + jitterX + 10 * dpr, by, blockSize, blockSize);
 
-        // Green / Tactical Luma Block (Zero Shift)
-        ctx.fillStyle = `rgba(34, 70, 30, ${0.5 * progress})`;
-        ctx.fillRect(bx + jitterX, by, blockSize, blockSize);
+        // Rare Tactical Rhino Green Keyframe Block (~12%)
+        if (Math.random() > 0.88) {
+          ctx.fillStyle = `rgba(34, 70, 30, ${0.5 * progress})`;
+          ctx.fillRect(bx + jitterX, by, blockSize, blockSize);
+        }
       }
 
       // Scanline & Codec Drop simulation
