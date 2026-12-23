@@ -58,7 +58,8 @@ Renoceros.github.io/
 │   ├── folio-data.js
 │   ├── folio-drawer.js
 │   ├── monograph.js
-│   └── atelier.js
+│   ├── atelier.js
+│   └── textile-veil.js
 ├── docs/                         # Engineering documentation suite
 │   ├── 01_SRS.md
 │   ├── 02_SDD.md

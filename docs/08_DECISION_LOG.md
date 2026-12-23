@@ -115,3 +115,35 @@
 - **Context:** The Atelier plate catalog needed richer web browsing while keeping strict `grayscale(100%)` archival discipline.
 - **Decision:** `art.html` SHALL retain `grayscale(100%)` defaults and add a `[ GRID ] / [ STREAM ]` layout toggle plus `Prev`/`Next` controls in the plate `<dialog>`.
 - **Consequences:** Visitors can browse plates as a 3-column contact sheet, single-column folio stream, or keyboard-driven plate viewer.
+
+### `D-014` — Spatial Pacing, Sticky Spines & Monochrome Architectural Rooms
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §4.1`
+- **Context:** v2.0 pacing felt cramped like a print article rather than an unhurried architectural exhibition walkthrough.
+- **Decision:** `index.html` SHALL sequence five generous S=0 monochrome rooms (`Paper`, `Linen`, `Obsidian`, `Concrete`, `Paper`) with sticky left chapter spines and full-bleed threshold photography.
+- **Consequences:** Masthead and body surface tokens transition smoothly across rooms (`420ms`) while maintaining accessible contrast.
+
+### `D-015` — WebGL Translucent Textile & Fluted Glass Transition Veil
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §2`
+- **Context:** Static thresholds lacked the dynamic atmospheric texture of sheer wind-driven textile and architectural glass blocks.
+- **Decision:** `js/textile-veil.js` SHALL render a restrained S=0 monochrome WebGL fluted-glass and sheer textile shader on threshold scrims reacting subtly to scroll velocity and pointer input.
+- **Consequences:** Zero neon or chromatic distortion; `prefers-reduced-motion: reduce` freezes the shader to a calm architectural stillness.
+
+### `D-016` — Tactful Garment Spec Tags & Curtain Wipe Reveals
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §2`
+- **Context:** Connecting monolithic structure with textile craft requires subtle woven specification details without sticker clutter.
+- **Decision:** Limit stitched `.garment-tag` labels with `1px dashed` seam dividers and `#22461E` bar-tacks to three specimen anchors, paired with `clip-path` wipe reveals on gallery plates.
+- **Consequences:** Preserves editorial restraint while delivering distinct tactile materiality.
+
+### `D-017` — Editor Agent Visual & Video Review Gate
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `03_TEST_SPEC §1`, `06_VV §3`
+- **Context:** Spatial pacing, WebGL veil restraint, and garment-tag tactfulness require multi-frame visual inspection before release.
+- **Decision:** Capture rendered frames and a scroll walkthrough video in Safari, submit them to an independent Editor Agent for critique, and iterate on all findings.
+- **Consequences:** Release gates on visual sign-off in addition to automated static and HTTP checks.

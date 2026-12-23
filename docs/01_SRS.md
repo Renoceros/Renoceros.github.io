@@ -80,6 +80,9 @@
 | `REQ-023` | The Selected Works index SHALL filter rows by domain and sort rows by order or year. | Filter / sort click | Test | `BASELINED` |
 | `REQ-024` | The masthead SHALL display a `1px` `#22461E` scroll progress rule and live section indicator. | Page scroll | Test | `BASELINED` |
 | `REQ-025` | The Atelier page SHALL toggle between `Grid` and `Stream` views and step plates inside `<dialog>`. | Control click | Test | `BASELINED` |
+| `REQ-026` | `index.html` SHALL transition across distinct S=0 monochrome architectural rooms with sticky left spines on desktop. | Page scroll | Inspection | `BASELINED` |
+| `REQ-027` | Threshold scrims SHALL render a restrained WebGL monochrome fluted-glass and textile veil reacting gently to scroll. | Page scroll | Demo | `BASELINED` |
+| `REQ-028` | Gallery plates SHALL reveal via `clip-path` wipe transitions and limit stitched `.garment-tag` labels to three anchors. | Viewport entry | Inspection | `BASELINED` |
 
 ### 3.2 External Interface Requirements
 - **User Interfaces:** Responsive 12-column web layout (`>= 320px` mobile to `1440px+` desktop), `1px solid` hairline rules, and `1px` `#22461E` focus outlines.

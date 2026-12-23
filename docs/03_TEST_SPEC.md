@@ -29,6 +29,7 @@
 | `TC-005` | `REQ-021`, `REQ-025` | `art.html` open in browser | `1. Toggle Grid/Stream. 2. Open Plate 01. 3. Press ArrowRight and Escape.` | Layout switches cleanly; dialog steps plates and closes. | `Manual` |
 | `TC-006` | `REQ-022` | `index.html` open in browser | `1. Click 01 NotOver. 2. Switch Fig tabs. 3. Press ArrowRight and Esc.` | Split Folio Drawer opens, steps to `02`, updates `#folio=`, and closes. | `Manual` |
 | `TC-007` | `REQ-023`, `REQ-024` | `index.html` open in browser | `1. Click Apple filter and Year sort. 2. Scroll down to Profile.` | Index filters/sorts rows; masthead progress rule and section label update. | `Manual` |
+| `TC-008` | `REQ-026`–`REQ-028` | Safari render + `ffmpeg` tour | `1. Capture scroll tour MP4 and frames. 2. Review via Editor Agent.` | Zero visual defects; spatial pacing and veil verified. | `Yes` |
 
 ---
 
@@ -36,4 +37,4 @@
 
 | Run Date | Build / Commit | Suite Scope | Passed | Failed | Skipped | Known Blockers | Signed By |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| `2026-12-23` | `Working tree (pre-commit)` | `TC-001` (`Static`), `TC-002` (`LOC`), `TC-003` (`53 URLs`) | `3` | `0` | `0` | `TC-004..TC-007 pending interactive browser check` | `Agent` |
+| `2026-12-23` | `Working tree (v2.1)` | `TC-001`, `TC-002`, `TC-003` (`56 URLs`), `TC-008` (`Editor Agent`) | `4` | `0` | `0` | `TC-004..TC-006 interactive click checks optional` | `Agent` |

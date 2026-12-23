@@ -29,10 +29,11 @@
 | **Design Tokens** | `styles/tokens.css` | Define `--bg`, `--bg-hover`, `--ink`, `--ink-muted`, `--rule`, `--accent-seal`, fonts, and reset | `REQ-001`–`REQ-005`, `REQ-018`–`REQ-020` | `Maintainer` |
 | **Swiss Grid & Layout** | `styles/layout.css`, `styles/hero.css` | Define 12-column asymmetric CSS Grid, masthead, hero, and footer | `REQ-006`–`REQ-010`, `REQ-016` | `Maintainer` |
 | **Index & Sections** | `styles/index-table.css`, `styles/sections.css` | Style Selected Works index, hover preview, Academy, Invariants, and portraits | `REQ-011`–`REQ-013`, `REQ-015` | `Maintainer` |
-| **Spread & Drawer Styles** | `styles/spreads.css`, `styles/drawer.css` | Style Case Study spreads, Split Folio Drawer, and Atelier plate modes | `REQ-014`, `REQ-021`, `REQ-022`, `REQ-025` | `Maintainer` |
-| **Monograph Entry** | `index.html` | Render masthead, hero, Selected Works index, Academy, Invariants, Profile, and drawer | `REQ-007`–`REQ-016`, `REQ-020`, `REQ-022`–`REQ-024` | `Maintainer` |
+| **Spread & Drawer Styles** | `styles/spreads.css`, `styles/drawer.css`, `styles/rooms.css` | Style spreads, drawer, monochrome room shifts, textile scrims, and garment tags | `REQ-014`, `REQ-021`, `REQ-022`, `REQ-025`, `REQ-026`, `REQ-028` | `Maintainer` |
+| **Monograph Entry** | `index.html` | Render masthead, hero, threshold photo, Selected Works, Academy, Invariants, Profile, and drawer | `REQ-007`–`REQ-016`, `REQ-020`, `REQ-022`–`REQ-028` | `Maintainer` |
 | **Case Study Spreads** | `projects/*.html` | Render dedicated technical spreads with specs bar, `65ch` prose, and captioned figures | `REQ-014` | `Maintainer` |
 | **Atelier Catalog** | `art.html` | Render 12-column archival plate grid/stream (`PL. 01`–`PL. 10`) and `<dialog>` reader | `REQ-021`, `REQ-025` | `Maintainer` |
+| **WebGL Textile Veil** | `js/textile-veil.js` | Render translucent S=0 fluted-glass and woven textile threshold shader with reduced-motion fallback | `REQ-027` | `Maintainer` |
 | **Folio Data & Drawer** | `js/folio-data.js`, `js/folio-drawer.js` | Store case study metadata and drive the Split Folio Drawer with `#folio=` sync | `REQ-022` | `Maintainer` |
 | **Monograph Script** | `js/monograph.js` | Drive filters, sort, multi-figure preview, scroll progress rule, and shortcuts | `REQ-013`, `REQ-017`, `REQ-023`, `REQ-024` | `Maintainer` |
 | **Atelier Script** | `js/atelier.js` | Toggle `Grid`/`Stream` layout and drive `Prev`/`Next` keyboard `<dialog>` inspection | `REQ-021`, `REQ-025` | `Maintainer` |
