@@ -1,0 +1,167 @@
+/* ==========================================================================
+   THE TECHNICAL MONOGRAPH — styles/index-table.css
+   Selected Works Typographic Index & Sticky Preview Frame
+   ========================================================================== */
+
+.works-layout {
+  align-items: start;
+}
+
+.works-table-col {
+  grid-column: 1 / 9;
+}
+
+.works-preview-col {
+  grid-column: 9 / 13;
+  position: sticky;
+  top: 84px;
+  border-left: 1px solid var(--rule);
+  padding-left: var(--gutter);
+}
+
+.index-head {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1.5fr) minmax(0, 1.25fr) 4.25rem 2rem;
+  gap: 0.75rem;
+  padding-block: 0.65rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1.5fr) minmax(0, 1.25fr) 4.25rem 2rem;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 1.15rem 0.5rem 1.15rem 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.index-row:hover,
+.index-row:focus-visible {
+  background-color: var(--bg-hover);
+}
+
+.row-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding-left: 0.35rem;
+}
+
+.row-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background-color: transparent;
+  border: 1px solid var(--rule);
+  transition: background-color var(--dur-fast) var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.index-row:hover .row-dot,
+.index-row:focus-visible .row-dot,
+.index-row.is-previewed .row-dot {
+  background-color: var(--accent-seal);
+  border-color: var(--accent-seal);
+}
+
+.row-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.row-domain {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.row-year {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+.row-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  text-align: right;
+  color: var(--ink-muted);
+  transition: transform var(--dur-fast) var(--ease-editorial),
+              color var(--dur-fast) var(--ease-editorial);
+}
+
+.index-row:hover .row-arrow,
+.index-row:focus-visible .row-arrow {
+  color: var(--accent-seal);
+  transform: translate(2px, -2px);
+}
+
+.preview-frame {
+  border: 1px solid var(--rule);
+  background-color: var(--bg-hover);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transition: opacity var(--dur-base) var(--ease-editorial);
+}
+
+.preview-frame.is-contain {
+  background-color: var(--bg);
+}
+
+.preview-frame.is-contain img {
+  object-fit: contain;
+  padding: 0.65rem;
+}
+
+.preview-caption {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 959px) {
+  .works-table-col,
+  .works-preview-col {
+    grid-column: 1 / -1;
+  }
+
+  .works-preview-col {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .index-head,
+  .index-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) 3.5rem 1.5rem;
+  }
+
+  .index-head > span:nth-child(3),
+  .row-domain {
+    display: none;
+  }
+}

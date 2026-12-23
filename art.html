@@ -1,107 +1,145 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" class="art-html">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Moreno Kristovan | Atelier</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="description" content="Visual work and artwork by Moreno Kristovan." />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moreno Kristovan — Atelier Archival Plates</title>
+  <meta name="description" content="Archival visual plates and studies by Moreno Kristovan (Renoceros)." />
   <meta name="author" content="Moreno Kristovan" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://renoceros.github.io/art.html" />
-  <meta property="og:title" content="Moreno Kristovan | Atelier" />
-  <meta property="og:description" content="Artwork and visual experiments." />
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="icon.svg">
-  <link rel="apple-touch-icon" href="icon.svg">
-
-  <!-- Google Material Symbols Outlined -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-
-  <!-- Bootstrap 5 CSS & Shared Stylesheets -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="art.css">
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/hero.css" />
+  <link rel="stylesheet" href="styles/spreads.css" />
 </head>
-<body class="art-mode">
+<body>
+  <header class="masthead">
+    <div class="page-shell masthead-inner">
+      <a class="brand-mark" href="index.html" aria-label="Renoceros Home">
+        <img src="icon.svg" alt="" width="14" height="33" />
+        <span>Renoceros.</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mastheadNav">Menu</button>
+      <nav id="mastheadNav" class="masthead-nav" aria-label="Primary">
+        <a class="nav-item-link" href="index.html#index">Index</a>
+        <a class="nav-item-link" href="index.html#academy">Academy</a>
+        <a class="nav-item-link" href="art.html" aria-current="page">Atelier</a>
+        <a class="nav-item-link" href="index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Ambient Spotlight Glow -->
-  <div class="gallery-ambient"></div>
-
-  <!-- Top Navigation (Clean Icon Portal) -->
-  <nav class="navbar navbar-expand-lg fixed-top">
-    <div class="container px-4">
-      <a class="navbar-brand fw-bold" href="index.html">Renoceros<span>.</span></a>
-
-      <div class="d-flex align-items-center gap-2 ms-auto">
-
-        <!-- Portal Switch: Clean Terminal Icon -->
-        <a id="modeToggle" class="mode-btn" href="index.html" role="button" aria-label="Systems" title="Systems Portfolio (or press 'V')">
-          <span class="material-symbols-outlined icon">terminal</span>
-        </a>
-
-        <!-- Theme Toggle -->
-        <div id="themeToggle" class="theme-btn" role="button" aria-label="Toggle dark/light theme" title="Toggle Theme (or press 'T')">
-          <span class="material-symbols-outlined icon">light_mode</span>
-        </div>
+  <main class="page-shell">
+    <section class="hero-colophon grid-12" aria-labelledby="atelier-title">
+      <div class="hero-statement-col">
+        <p class="hero-kicker">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>ARCHIVAL CATALOG // VISUAL PLATES 01&ndash;10</span>
+        </p>
+        <h1 id="atelier-title" class="hero-headline">Atelier Plates.</h1>
+        <p class="hero-lead">
+          Visual experiments, studies, and monochrome archival plates indexed in sequential plate order. Select any plate to inspect the full-resolution frame.
+        </p>
       </div>
-    </div>
-  </nav>
+      <aside class="hero-meta-col">
+        <div>
+          <p class="meta-block-label">Catalog</p>
+          <p class="meta-block-value">10 Plates<br />assets/artwork/</p>
+        </div>
+        <div>
+          <p class="meta-block-label">Return</p>
+          <a class="inline-action" href="index.html">&#8592; Technical Monograph</a>
+        </div>
+      </aside>
+    </section>
 
-  <!-- 3D Circular Wheel Stage (Top Arc of the Wheel) -->
-  <main class="wheel-stage" id="wheelStage" aria-label="Circular Art Wheel">
-    <div class="wheel-apex" id="wheelApex">
-
-      <article class="wheel-card" data-src="assets/artwork/3waydeadlock.png" data-full="assets/artwork/3waydeadlock.png" data-thumb="assets/artwork/thumbs/3waydeadlock.png">
-        <img src="assets/artwork/thumbs/3waydeadlock.png" data-full="assets/artwork/3waydeadlock.png" alt="Artwork" loading="eager" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+    <section id="plateGrid" class="grid-12 plate-grid" aria-label="Artwork Plates">
+      <article class="plate-card" data-full="assets/artwork/3waydeadlock.png" data-label="PL. 01 — 3waydeadlock.png">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 01">
+          <img src="assets/artwork/thumbs/3waydeadlock.png" alt="Archival Plate 01" loading="eager" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 01</span><span>3waydeadlock.png</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/Dutch_Lion.png" data-full="assets/artwork/Dutch_Lion.png" data-thumb="assets/artwork/thumbs/Dutch_Lion.png">
-        <img src="assets/artwork/thumbs/Dutch_Lion.png" data-full="assets/artwork/Dutch_Lion.png" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/Dutch_Lion.png" data-label="PL. 02 — Dutch_Lion.png">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 02">
+          <img src="assets/artwork/thumbs/Dutch_Lion.png" alt="Archival Plate 02" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 02</span><span>Dutch_Lion.png</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/IMG_4189.jpg" data-full="assets/artwork/IMG_4189.jpg" data-thumb="assets/artwork/thumbs/IMG_4189.jpg">
-        <img src="assets/artwork/thumbs/IMG_4189.jpg" data-full="assets/artwork/IMG_4189.jpg" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/IMG_4189.jpg" data-label="PL. 03 — IMG_4189.jpg">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 03">
+          <img src="assets/artwork/thumbs/IMG_4189.jpg" alt="Archival Plate 03" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 03</span><span>IMG_4189.jpg</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/IMG_4225.jpg" data-full="assets/artwork/IMG_4225.jpg" data-thumb="assets/artwork/thumbs/IMG_4225.jpg">
-        <img src="assets/artwork/thumbs/IMG_4225.jpg" data-full="assets/artwork/IMG_4225.jpg" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/IMG_4225.jpg" data-label="PL. 04 — IMG_4225.jpg">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 04">
+          <img src="assets/artwork/thumbs/IMG_4225.jpg" alt="Archival Plate 04" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 04</span><span>IMG_4225.jpg</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/IMG_4237.jpg" data-full="assets/artwork/IMG_4237.jpg" data-thumb="assets/artwork/thumbs/IMG_4237.jpg">
-        <img src="assets/artwork/thumbs/IMG_4237.jpg" data-full="assets/artwork/IMG_4237.jpg" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/IMG_4237.jpg" data-label="PL. 05 — IMG_4237.jpg">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 05">
+          <img src="assets/artwork/thumbs/IMG_4237.jpg" alt="Archival Plate 05" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 05</span><span>IMG_4237.jpg</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/IMG_5208.jpg" data-full="assets/artwork/IMG_5208.jpg" data-thumb="assets/artwork/thumbs/IMG_5208.jpg">
-        <img src="assets/artwork/thumbs/IMG_5208.jpg" data-full="assets/artwork/IMG_5208.jpg" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/IMG_5208.jpg" data-label="PL. 06 — IMG_5208.jpg">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 06">
+          <img src="assets/artwork/thumbs/IMG_5208.jpg" alt="Archival Plate 06" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 06</span><span>IMG_5208.jpg</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/IMG_6180.jpg" data-full="assets/artwork/IMG_6180.jpg" data-thumb="assets/artwork/thumbs/IMG_6180.jpg">
-        <img src="assets/artwork/thumbs/IMG_6180.jpg" data-full="assets/artwork/IMG_6180.jpg" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/IMG_6180.jpg" data-label="PL. 07 — IMG_6180.jpg">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 07">
+          <img src="assets/artwork/thumbs/IMG_6180.jpg" alt="Archival Plate 07" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 07</span><span>IMG_6180.jpg</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/IMG_6185.jpg" data-full="assets/artwork/IMG_6185.jpg" data-thumb="assets/artwork/thumbs/IMG_6185.jpg">
-        <img src="assets/artwork/thumbs/IMG_6185.jpg" data-full="assets/artwork/IMG_6185.jpg" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/IMG_6185.jpg" data-label="PL. 08 — IMG_6185.jpg">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 08">
+          <img src="assets/artwork/thumbs/IMG_6185.jpg" alt="Archival Plate 08" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 08</span><span>IMG_6185.jpg</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/MadMax.png" data-full="assets/artwork/MadMax.png" data-thumb="assets/artwork/thumbs/MadMax.png">
-        <img src="assets/artwork/thumbs/MadMax.png" data-full="assets/artwork/MadMax.png" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/MadMax.png" data-label="PL. 09 — MadMax.png">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 09">
+          <img src="assets/artwork/thumbs/MadMax.png" alt="Archival Plate 09" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 09</span><span>MadMax.png</span></div>
       </article>
-
-      <article class="wheel-card" data-src="assets/artwork/Untitled_Artwork 8.png" data-full="assets/artwork/Untitled_Artwork 8.png" data-thumb="assets/artwork/thumbs/Untitled_Artwork 8.png">
-        <img src="assets/artwork/thumbs/Untitled_Artwork 8.png" data-full="assets/artwork/Untitled_Artwork 8.png" alt="Artwork" loading="lazy" decoding="async" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" />
+      <article class="plate-card" data-full="assets/artwork/Untitled_Artwork 8.png" data-label="PL. 10 — Untitled_Artwork 8.png">
+        <button class="plate-trigger" type="button" aria-label="Inspect Plate 10">
+          <img src="assets/artwork/thumbs/Untitled_Artwork 8.png" alt="Archival Plate 10" loading="lazy" decoding="async" />
+        </button>
+        <div class="plate-meta"><span>PL. 10</span><span>Untitled_Artwork 8.png</span></div>
       </article>
-
-    </div>
+    </section>
   </main>
 
-  <!-- Bootstrap 5 Bundle JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-  <!-- Circular Wheel Kinematics Engine -->
-  <script src="art.js"></script>
-  <!-- Datamosh Transition Engine -->
-  <script src="datamosh.js"></script>
+  <dialog id="plateDialog" class="plate-dialog" aria-labelledby="plateDialogTitle">
+    <div class="plate-dialog-bar">
+      <span id="plateDialogTitle">PL. 01</span>
+      <button id="plateDialogClose" class="plate-dialog-close" type="button">Close [Esc]</button>
+    </div>
+    <img id="plateDialogImg" src="" alt="Full-resolution archival plate" />
+  </dialog>
+
+  <footer class="page-shell site-footer grid-12">
+    <div class="footer-left">
+      <p>&copy; 2026 Moreno Kristovan (Renoceros). Atelier Archival Catalog.</p>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Monograph &#8599;</a>
+      <a href="https://github.com/Renoceros" target="_blank" rel="noopener">GitHub &#8599;</a>
+      <a href="mailto:morenokristophan@gmail.com">Email &#8599;</a>
+    </div>
+  </footer>
+
+  <script src="js/monograph.js"></script>
+  <script src="js/atelier.js"></script>
 </body>
 </html>

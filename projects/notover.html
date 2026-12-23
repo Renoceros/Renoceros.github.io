@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>01 / NotOver — Moreno Kristovan</title>
+  <meta name="description" content="Zero-VM, 100% open-source Windows game orchestrator for Apple Silicon macOS using Wine 11.23 ARM64EC, FEX-darwin, DXMT, and KosmicKrisp." />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="../styles/tokens.css" />
+  <link rel="stylesheet" href="../styles/layout.css" />
+  <link rel="stylesheet" href="../styles/spreads.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="page-shell masthead-inner">
+      <a class="brand-mark" href="../index.html" aria-label="Renoceros Home">
+        <img src="../icon.svg" alt="" width="14" height="33" />
+        <span>Renoceros.</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mastheadNav">Menu</button>
+      <nav id="mastheadNav" class="masthead-nav" aria-label="Primary">
+        <a class="nav-item-link" href="../index.html#index" aria-current="page">Index</a>
+        <a class="nav-item-link" href="../index.html#academy">Academy</a>
+        <a class="nav-item-link" href="../art.html">Atelier</a>
+        <a class="nav-item-link" href="../index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <article>
+      <header class="case-header grid-12">
+        <div class="case-back">
+          <a class="inline-action" href="../index.html#index">&#8592; Return to Selected Works</a>
+        </div>
+        <h1 class="case-title">01 / NotOver — Zero-VM Windows Game Orchestrator</h1>
+        <div class="case-specs-bar">
+          <div class="case-spec-cell">
+            <p class="meta-block-label">Role</p>
+            <p class="meta-block-value">Creator &amp; Systems Architect</p>
+          </div>
+          <div class="case-spec-cell">
+            <p class="meta-block-label">Stack</p>
+            <p class="meta-block-value">Swift 6 / Wine ARM64EC / FEX / DXMT / KosmicKrisp</p>
+          </div>
+          <div class="case-spec-cell">
+            <p class="meta-block-label">Year</p>
+            <p class="meta-block-value">2026 (v0.3.0-m1 Alpha)</p>
+          </div>
+          <div class="case-spec-cell">
+            <p class="meta-block-label">Platform</p>
+            <p class="meta-block-value">macOS 27+ Apple Silicon (Darwin arm64)</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="case-body grid-12">
+        <div class="case-prose">
+          <p>
+            Zero-VM, 100% open-source Windows game compatibility orchestrator running natively inside Darwin arm64 user-space on Apple Silicon. Pairs Wine 11.23 ARM64EC with FEX-darwin so Wine and graphics translators execute as native arm64 Mach-O binaries while JIT-translating only guest Windows PE code, avoiding Rosetta 2 lock-in and 20+ GB Linux virtual machines.
+          </p>
+          <p>
+            Routes D3D10/11 directly to Apple Metal in one hop via DXMT (winemetal.so) with MetalFX upscaling, and routes D3D9 and Vulkan through DXVK and Mesa KosmicKrisp (Vulkan 1.4 on Metal). Includes sub-2 ms static PE inspection (NotOverPE), instant APFS clonefile(2) prefixes with Z:\ host quarantine, and a persistent content-addressed ShaderVault.
+          </p>
+          <p>
+            Engineered as a strict-concurrency Swift 6 package (NotOverModels, NotOverPE, NotOverCore, NotOverRuntime, NotOverBridges) sharing core actors between the notover CLI and SwiftUI NotOver.app. Verified on Apple M5 hardware across synthetic probes, Rung 1 (Papers, Please), and Rung 3 (Overcooked! 2), with ordered multi-setup .notover recipes shipped in v0.3.0-m1.
+          </p>
+          <div class="case-links-list">
+            <a class="inline-action" href="https://github.com/Renoceros/NotOver" target="_blank" rel="noopener">GitHub Repository &#8599;</a>
+            <a class="inline-action" href="https://github.com/Renoceros/NotOver/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture Blueprint &#8599;</a>
+            <a class="inline-action" href="https://github.com/Renoceros/NotOver/releases" target="_blank" rel="noopener">Releases (v0.3.0-m1) &#8599;</a>
+          </div>
+        </div>
+
+        <div class="case-figures">
+          <figure>
+            <div class="fig-frame fig-frame-diagram">
+              <img src="../assets/notover-routing.svg" alt="NotOver End-to-End CPU and Graphics Translation Topology" />
+            </div>
+            <figcaption class="fig-caption">Fig. 01 — End-to-end ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal routing.</figcaption>
+          </figure>
+          <figure>
+            <div class="fig-frame fig-frame-diagram">
+              <img src="../assets/notover-modules.svg" alt="NotOver Swift 6 Package Module Topology" />
+            </div>
+            <figcaption class="fig-caption">Fig. 02 — Swift 6 strict-concurrency module topology shared across CLI and SwiftUI.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="page-shell site-footer grid-12">
+    <div class="footer-left">
+      <p>&copy; 2026 Moreno Kristovan (Renoceros). Case Study 01 / 06.</p>
+    </div>
+    <div class="footer-links">
+      <a href="stereopose-6d.html">Next: 02 StereoPose 6D &#8599;</a>
+      <a href="../index.html#index">Index &#8599;</a>
+    </div>
+  </footer>
+
+  <script src="../js/monograph.js"></script>
+</body>
+</html>

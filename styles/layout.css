@@ -1,0 +1,251 @@
+/* ==========================================================================
+   THE TECHNICAL MONOGRAPH — styles/layout.css
+   12-Column Swiss Grid Shell, Masthead, Section Bands & Footer
+   ========================================================================== */
+
+.page-shell {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-inline: var(--margin-x);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* 1. MASTHEAD */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+  gap: 1.5rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--accent-seal);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.brand-mark img {
+  width: 14px;
+  height: 33px;
+  filter: none;
+}
+
+.masthead-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-item-link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-block: 4px;
+  transition: color var(--dur-fast) var(--ease-editorial);
+}
+
+.nav-item-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--accent-seal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+.nav-item-link:hover,
+.nav-item-link[aria-current="page"] {
+  color: var(--ink);
+}
+
+.nav-item-link:hover::after,
+.nav-item-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+}
+
+/* 2. NUMBERED SECTION BANDS */
+.section-band {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-header-grid {
+  margin-bottom: 2.25rem;
+  align-items: baseline;
+}
+
+.section-num {
+  grid-column: 1 / 3;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.section-title-wrap {
+  grid-column: 3 / 10;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.section-note {
+  grid-column: 10 / 13;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+.inline-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+  transition: color var(--dur-fast) var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.inline-action:hover {
+  color: var(--accent-seal);
+  border-color: var(--accent-seal);
+}
+
+/* 3. FOOTER / COLOPHON */
+.site-footer {
+  padding-block: 2.5rem 3.5rem;
+}
+
+.footer-left {
+  grid-column: 1 / 7;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+.footer-links {
+  grid-column: 7 / 13;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.footer-links a {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 2px;
+  transition: border-color var(--dur-fast) var(--ease-editorial),
+              color var(--dur-fast) var(--ease-editorial);
+}
+
+.footer-links a:hover {
+  color: var(--accent-seal);
+  border-color: var(--accent-seal);
+}
+
+@media (max-width: 959px) {
+  .section-num,
+  .section-title-wrap,
+  .section-note,
+  .footer-left,
+  .footer-links {
+    grid-column: 1 / -1;
+  }
+
+  .section-num {
+    margin-bottom: 0.4rem;
+  }
+
+  .section-note {
+    margin-top: 0.75rem;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .masthead-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 1rem var(--margin-x);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .masthead-nav.is-open {
+    display: flex;
+  }
+}
