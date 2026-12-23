@@ -3,19 +3,14 @@
    v2.1 Exhibition Pacing: Monochrome Rooms, Sticky Spines, Plinths & Textile Veil
    ========================================================================== */
 
-body {
-  transition: background-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
-}
-
 .masthead {
-  transition: background-color 420ms var(--ease-editorial), border-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
+  transition: background-color 180ms var(--ease-editorial), border-color 180ms var(--ease-editorial);
 }
 
 body[data-room="obsidian"] .masthead {
   background-color: #111111;
   border-bottom-color: #2B2B2B;
   color: #F4F4F2;
-  --accent-seal: #6BA364;
 }
 
 body[data-room="obsidian"] .brand-mark { color: #F4F4F2; }
@@ -23,6 +18,7 @@ body[data-room="obsidian"] .brand-mark img { filter: brightness(0) invert(1); }
 body[data-room="obsidian"] .masthead-section { color: #B8B8B4; border-left-color: #2B2B2B; }
 body[data-room="obsidian"] .nav-item-link { color: #B8B8B4; }
 body[data-room="obsidian"] .nav-item-link:hover { color: #FFFFFF; }
+body[data-room="obsidian"] .masthead-progress { background-color: #6BA364; }
 
 .room {
   width: 100%;
@@ -30,7 +26,6 @@ body[data-room="obsidian"] .nav-item-link:hover { color: #FFFFFF; }
   border-bottom: 1px solid var(--rule);
   position: relative;
   scroll-margin-top: 104px;
-  transition: background-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
 }
 
 .room--paper { background-color: #F7F7F5; color: #0A0A0A; }
@@ -215,14 +210,14 @@ body[data-room="obsidian"] .nav-item-link:hover { color: #FFFFFF; }
 .plinth-col:not(:first-child) { padding-left: 1.5rem; }
 .plinth-col:last-child { border-right: 0; padding-right: 0; }
 
-/* Curtain Wipe Reveal */
+/* Lightweight Opacity Reveal (No expensive clip-path layer repaints) */
 [data-wipe] {
-  clip-path: inset(0 0 12% 0);
-  opacity: 0.35;
-  transition: clip-path 520ms var(--ease-editorial), opacity 420ms var(--ease-editorial);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 280ms var(--ease-editorial), transform 280ms var(--ease-editorial);
 }
 
-[data-wipe].is-revealed { clip-path: inset(0 0 0 0); opacity: 1; }
+[data-wipe].is-revealed { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 959px) {
   .sticky-spine, .room-content-col, .plinth-col { grid-column: 1 / -1; position: static; }
@@ -233,5 +228,8 @@ body[data-room="obsidian"] .nav-item-link:hover { color: #FFFFFF; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-wipe] { clip-path: none; opacity: 1; }
+  [data-wipe] {
+    transform: none;
+    opacity: 1;
+  }
 }

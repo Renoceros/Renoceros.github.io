@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE TECHNICAL MONOGRAPH — js/monograph.js
-   Masthead progress & section state, Selected Works filter/sort, & hotkeys
+   Compositor-friendly scroll progress, cached room offsets, & keyboard nav
    ========================================================================== */
 
 (function () {
@@ -22,45 +22,71 @@
     });
   }
 
-  // 2. Passive 1px Masthead Scroll Progress, Room Theme & Wipe Reveals
+  // 2. Cached-Offset Scroll Telemetry (Zero getBoundingClientRect on scroll)
   const progressBar = document.querySelector('.masthead-progress');
   const sectionLabel = document.getElementById('mastheadSection');
-  const rooms = Array.from(document.querySelectorAll('[data-room]'));
-  const wipeTargets = Array.from(document.querySelectorAll('[data-wipe], .section-band'));
+  const roomNodes = Array.from(document.querySelectorAll('[data-room]'));
 
-  const revealVisible = () => {
-    const triggerY = window.innerHeight * 0.95;
-    wipeTargets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top <= triggerY) {
-        if (el.hasAttribute('data-wipe')) el.classList.add('is-revealed');
-        if (el.classList.contains('section-band')) el.classList.add('is-inview');
-      }
-    });
+  let cachedMaxScroll = 1;
+  let cachedRooms = [];
+  let activeRoomName = document.body.getAttribute('data-room') || 'paper';
+
+  const measureLayout = () => {
+    cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const offset = window.innerHeight * 0.36;
+    cachedRooms = roomNodes.map((el) => ({
+      room: el.getAttribute('data-room') || 'paper',
+      label: el.getAttribute('data-label') || '',
+      triggerY: Math.max(0, el.offsetTop - offset)
+    }));
   };
 
-  const updateScrollTelemetry = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    if (progressBar) document.documentElement.style.setProperty('--scroll-progress', ratio.toFixed(4));
-
-    if (rooms.length > 0) {
-      const anchorY = window.innerHeight * 0.36;
-      let current = rooms[0];
-      for (const room of rooms) {
-        if (room.getBoundingClientRect().top <= anchorY) current = room;
+  let scrollRaf = null;
+  const applyTelemetry = () => {
+    scrollRaf = null;
+    const y = window.scrollY;
+    if (progressBar) {
+      const ratio = Math.min(1, Math.max(0, y / cachedMaxScroll));
+      progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+    if (cachedRooms.length > 0) {
+      let current = cachedRooms[0];
+      for (let i = 0; i < cachedRooms.length; i++) {
+        if (y >= cachedRooms[i].triggerY) current = cachedRooms[i];
       }
-      const roomName = current.getAttribute('data-room') || 'paper';
-      document.body.setAttribute('data-room', roomName);
-      if (sectionLabel && current.getAttribute('data-label')) {
-        sectionLabel.textContent = current.getAttribute('data-label');
+      if (current.room !== activeRoomName) {
+        activeRoomName = current.room;
+        document.body.setAttribute('data-room', activeRoomName);
+      }
+      if (sectionLabel && current.label && sectionLabel.textContent !== current.label) {
+        sectionLabel.textContent = current.label;
       }
     }
-    revealVisible();
   };
 
-  window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
-  updateScrollTelemetry();
+  measureLayout();
+  applyTelemetry();
+  window.addEventListener('load', () => { measureLayout(); applyTelemetry(); });
+  window.addEventListener('resize', () => { measureLayout(); applyTelemetry(); }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (scrollRaf === null) scrollRaf = requestAnimationFrame(applyTelemetry);
+  }, { passive: true });
+
+  // Reveal plates once via IntersectionObserver (zero scroll polling)
+  const wipeTargets = Array.from(document.querySelectorAll('[data-wipe]'));
+  if (wipeTargets.length > 0 && 'IntersectionObserver' in window) {
+    const wipeObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    wipeTargets.forEach((el) => wipeObs.observe(el));
+  } else {
+    wipeTargets.forEach((el) => el.classList.add('is-revealed'));
+  }
 
   // 3. Selected Works Preview + Multi-Figure Tabs + Domain Filter & Sort
   const tableCol = document.querySelector('.works-table-col');
@@ -130,6 +156,7 @@
         if (match && !firstVisible) firstVisible = row;
       });
       if (firstVisible) activatePreview(firstVisible);
+      measureLayout();
     });
   });
 
@@ -148,7 +175,7 @@
     });
   });
 
-  // 4. Keyboard navigation (respects inputs and open dialogs/drawers)
+  // 4. Keyboard navigation
   window.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const active = document.activeElement;

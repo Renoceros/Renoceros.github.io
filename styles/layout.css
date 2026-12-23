@@ -33,7 +33,8 @@
   height: 2px;
   background-color: var(--accent-seal);
   transform-origin: left;
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(0);
+  will-change: transform;
   pointer-events: none;
 }
 
