@@ -1,16 +1,28 @@
 /* ==========================================================================
    THE TECHNICAL MONOGRAPH — js/atelier.js
-   Archival plate inspection dialog & progressive full-resolution loading
+   Grid / Stream view toggle & Prev/Next keyboard plate inspection dialog
    ========================================================================== */
 
 (function () {
   'use strict';
 
+  const grid = document.getElementById('plateGrid');
   const cards = Array.from(document.querySelectorAll('.plate-card'));
+  const modeBtns = Array.from(document.querySelectorAll('[data-atelier-mode]'));
   const dialog = document.getElementById('plateDialog');
   const dialogImg = document.getElementById('plateDialogImg');
   const dialogTitle = document.getElementById('plateDialogTitle');
+  const dialogPrev = document.getElementById('plateDialogPrev');
+  const dialogNext = document.getElementById('plateDialogNext');
   const dialogClose = document.getElementById('plateDialogClose');
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-atelier-mode');
+      modeBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      if (grid) grid.classList.toggle('is-stream', mode === 'stream');
+    });
+  });
 
   if (cards.length === 0 || !dialog || !dialogImg || !dialogTitle) return;
 
@@ -22,41 +34,31 @@
     const fullSrc = card.getAttribute('data-full');
     const label = card.getAttribute('data-label') || 'Archival Plate';
 
-    dialogTitle.textContent = label;
+    dialogTitle.textContent = `${label} (${activePlateIndex + 1}/${cards.length})`;
     dialogImg.setAttribute('src', fullSrc || '');
     dialogImg.setAttribute('alt', label);
 
-    if (!dialog.open) {
-      dialog.showModal();
-    }
+    if (!dialog.open) dialog.showModal();
   };
 
   cards.forEach((card, index) => {
     const trigger = card.querySelector('.plate-trigger');
-    if (trigger) {
-      trigger.addEventListener('click', () => openPlate(index));
-    }
+    if (trigger) trigger.addEventListener('click', () => openPlate(index));
 
-    // Fallback if thumbnail fails to load
     const thumb = card.querySelector('img');
     const fullSrc = card.getAttribute('data-full');
     if (thumb && fullSrc) {
       thumb.addEventListener('error', () => {
-        if (thumb.getAttribute('src') !== fullSrc) {
-          thumb.setAttribute('src', fullSrc);
-        }
+        if (thumb.getAttribute('src') !== fullSrc) thumb.setAttribute('src', fullSrc);
       });
     }
   });
 
-  if (dialogClose) {
-    dialogClose.addEventListener('click', () => dialog.close());
-  }
-
+  dialogPrev?.addEventListener('click', () => openPlate(activePlateIndex - 1));
+  dialogNext?.addEventListener('click', () => openPlate(activePlateIndex + 1));
+  dialogClose?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (event) => {
-    if (event.target === dialog) {
-      dialog.close();
-    }
+    if (event.target === dialog) dialog.close();
   });
 
   window.addEventListener('keydown', (event) => {

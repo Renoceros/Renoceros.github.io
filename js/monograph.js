@@ -1,6 +1,6 @@
 /* ==========================================================================
    THE TECHNICAL MONOGRAPH — js/monograph.js
-   Masthead toggle, Index hover thumbnail preview, and keyboard shortcuts
+   Masthead progress & section state, Selected Works filter/sort, & hotkeys
    ========================================================================== */
 
 (function () {
@@ -9,13 +9,11 @@
   // 1. Mobile masthead navigation toggle
   const navToggle = document.querySelector('.nav-toggle');
   const mastheadNav = document.getElementById('mastheadNav');
-
   if (navToggle && mastheadNav) {
     navToggle.addEventListener('click', () => {
       const isOpen = mastheadNav.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-
     mastheadNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
         mastheadNav.classList.remove('is-open');
@@ -24,50 +22,124 @@
     });
   }
 
-  // 2. Selected Works index hover & focus thumbnail switcher
-  const rows = Array.from(document.querySelectorAll('.index-row[data-preview]'));
+  // 2. Passive 1px Masthead Scroll Progress Rule + Section Indicator
+  const progressBar = document.querySelector('.masthead-progress');
+  const sectionLabel = document.getElementById('mastheadSection');
+  const updateProgress = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    if (progressBar) document.documentElement.style.setProperty('--scroll-progress', ratio.toFixed(4));
+  };
+  if (progressBar) {
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  const bands = Array.from(document.querySelectorAll('.section-band[data-label]'));
+  if (bands.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+          if (sectionLabel) sectionLabel.textContent = entry.target.getAttribute('data-label');
+        }
+      });
+    }, { threshold: 0.18 });
+    bands.forEach((band) => observer.observe(band));
+  }
+
+  // 3. Selected Works Preview + Multi-Figure Tabs + Domain Filter & Sort
+  const tableCol = document.querySelector('.works-table-col');
+  const rows = Array.from(document.querySelectorAll('.index-row[data-slug]'));
   const previewFrame = document.querySelector('.preview-frame');
   const previewImg = document.getElementById('indexPreviewImg');
   const previewCaption = document.getElementById('indexPreviewCaption');
+  const previewTabs = document.getElementById('previewFigTabs');
+  const previewCount = document.getElementById('previewFigCount');
+  const catalog = window.FOLIO_CATALOG || [];
 
-  if (rows.length > 0 && previewImg && previewCaption) {
-    const activatePreview = (row) => {
-      const src = row.getAttribute('data-preview');
-      const caption = row.getAttribute('data-caption') || '';
-      const fit = row.getAttribute('data-fit') || 'cover';
-      if (!src) return;
+  const setPreviewFigure = (item, figIdx) => {
+    const fig = item.figures[figIdx] || item.figures[0];
+    if (!fig || !previewImg || !previewCaption) return;
+    if (previewFrame) previewFrame.classList.toggle('is-contain', fig.fit === 'contain');
+    if (previewImg.getAttribute('src') !== fig.src) previewImg.setAttribute('src', fig.src);
+    previewCaption.textContent = fig.caption;
+    if (previewCount) previewCount.textContent = `${item.num} // FIG. 0${figIdx + 1}/0${item.figures.length}`;
+    if (previewTabs) {
+      previewTabs.querySelectorAll('.filter-tab').forEach((btn, idx) => {
+        btn.classList.toggle('is-active', idx === figIdx);
+      });
+    }
+  };
 
-      rows.forEach((item) => item.classList.remove('is-previewed'));
-      row.classList.add('is-previewed');
+  const activatePreview = (row) => {
+    const slug = row.getAttribute('data-slug');
+    const item = catalog.find((entry) => entry.slug === slug);
+    rows.forEach((r) => r.classList.remove('is-previewed'));
+    row.classList.add('is-previewed');
 
-      if (previewFrame) {
-        previewFrame.classList.toggle('is-contain', fit === 'contain');
-      }
-      if (previewImg.getAttribute('src') !== src) {
-        previewImg.setAttribute('src', src);
-      }
-      previewCaption.textContent = caption;
-    };
+    if (item && previewTabs) {
+      previewTabs.innerHTML = '';
+      item.figures.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-tab';
+        btn.textContent = `[0${idx + 1}]`;
+        btn.addEventListener('click', () => setPreviewFigure(item, idx));
+        previewTabs.appendChild(btn);
+      });
+      setPreviewFigure(item, 0);
+    }
+  };
 
+  if (rows.length > 0) {
     rows.forEach((row) => {
       row.addEventListener('mouseenter', () => activatePreview(row));
       row.addEventListener('focus', () => activatePreview(row));
     });
+    activatePreview(rows[0]);
   }
 
-  // 3. Keyboard navigation (respects inputs and open dialogs)
+  // Domain filtering and order/year sorting
+  const filterBtns = Array.from(document.querySelectorAll('[data-filter]'));
+  const sortBtns = Array.from(document.querySelectorAll('[data-sort]'));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-filter');
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      let firstVisible = null;
+      rows.forEach((row) => {
+        const cats = (row.getAttribute('data-category') || '').split(/\s+/);
+        const match = target === 'all' || cats.includes(target);
+        row.classList.toggle('is-hidden', !match);
+        if (match && !firstVisible) firstVisible = row;
+      });
+      if (firstVisible) activatePreview(firstVisible);
+    });
+  });
+
+  sortBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!tableCol) return;
+      const mode = btn.getAttribute('data-sort');
+      sortBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      const sorted = [...rows].sort((a, b) => {
+        if (mode === 'year') {
+          return Number(b.getAttribute('data-year') || 0) - Number(a.getAttribute('data-year') || 0);
+        }
+        return Number(a.getAttribute('data-order') || 0) - Number(b.getAttribute('data-order') || 0);
+      });
+      sorted.forEach((row) => tableCol.appendChild(row));
+    });
+  });
+
+  // 4. Keyboard navigation (respects inputs and open dialogs/drawers)
   window.addEventListener('keydown', (event) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
-
     const active = document.activeElement;
-    if (
-      active &&
-      (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable)
-    ) {
-      return;
-    }
-
-    if (document.querySelector('dialog[open]')) return;
+    if (active && (['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName) || active.isContentEditable)) return;
+    if (document.querySelector('dialog[open], .folio-drawer.is-open')) return;
 
     const key = event.key.toLowerCase();
     const jumpTo = (sectionId) => {
@@ -81,15 +153,11 @@
       }
     };
 
-    if (key === 'i' || key === 's' || key === 'p') {
-      jumpTo('index');
-    } else if (key === 'd') {
-      jumpTo('academy');
-    } else if (key === 'n') {
-      jumpTo('invariants');
-    } else if (key === 'a') {
-      jumpTo('about');
-    } else if (key === 'v') {
+    if (key === 'i' || key === 's' || key === 'p') jumpTo('index');
+    else if (key === 'd') jumpTo('academy');
+    else if (key === 'n') jumpTo('invariants');
+    else if (key === 'a') jumpTo('about');
+    else if (key === 'v') {
       const atelierLink = document.querySelector('.masthead-nav a[href*="art.html"]');
       if (atelierLink) window.location.href = atelierLink.getAttribute('href');
     } else if (key === 'c') {

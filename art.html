@@ -30,6 +30,7 @@
         <a class="nav-item-link" href="index.html#about">About</a>
       </nav>
     </div>
+    <div class="masthead-progress" aria-hidden="true"></div>
   </header>
 
   <main class="page-shell">
@@ -55,6 +56,14 @@
         </div>
       </aside>
     </section>
+
+    <div class="atelier-bar" aria-label="Catalog View Controls">
+      <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">10 ARCHIVAL PLATES // GRAYSCALE DEFAULT</span>
+      <div class="atelier-mode-group" role="group" aria-label="Layout mode">
+        <button class="atelier-mode-btn is-active" type="button" data-atelier-mode="grid">Grid</button>
+        <button class="atelier-mode-btn" type="button" data-atelier-mode="stream">Stream</button>
+      </div>
+    </div>
 
     <section id="plateGrid" class="grid-12 plate-grid" aria-label="Artwork Plates">
       <article class="plate-card" data-full="assets/artwork/3waydeadlock.png" data-label="PL. 01 — 3waydeadlock.png">
@@ -123,7 +132,11 @@
   <dialog id="plateDialog" class="plate-dialog" aria-labelledby="plateDialogTitle">
     <div class="plate-dialog-bar">
       <span id="plateDialogTitle">PL. 01</span>
-      <button id="plateDialogClose" class="plate-dialog-close" type="button">Close [Esc]</button>
+      <div class="plate-dialog-actions">
+        <button id="plateDialogPrev" class="plate-dialog-close" type="button">Prev [&#8592;]</button>
+        <button id="plateDialogNext" class="plate-dialog-close" type="button">Next [&#8594;]</button>
+        <button id="plateDialogClose" class="plate-dialog-close" type="button">Close [Esc]</button>
+      </div>
     </div>
     <img id="plateDialogImg" src="" alt="Full-resolution archival plate" />
   </dialog>

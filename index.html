@@ -19,14 +19,18 @@
   <link rel="stylesheet" href="styles/hero.css" />
   <link rel="stylesheet" href="styles/index-table.css" />
   <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/drawer.css" />
 </head>
 <body>
   <header class="masthead">
     <div class="page-shell masthead-inner">
-      <a class="brand-mark" href="index.html" aria-label="Renoceros Home">
-        <img src="icon.svg" alt="" width="14" height="33" />
-        <span>Renoceros.</span>
-      </a>
+      <div class="masthead-brand-group">
+        <a class="brand-mark" href="index.html" aria-label="Renoceros Home">
+          <img src="icon.svg" alt="" width="14" height="33" />
+          <span>Renoceros.</span>
+        </a>
+        <span id="mastheadSection" class="masthead-section" aria-live="polite">01 / INDEX</span>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mastheadNav">Menu</button>
       <nav id="mastheadNav" class="masthead-nav" aria-label="Primary">
         <a class="nav-item-link" href="#index">Index</a>
@@ -35,6 +39,7 @@
         <a class="nav-item-link" href="#about">About</a>
       </nav>
     </div>
+    <div class="masthead-progress" aria-hidden="true"></div>
   </header>
 
   <main class="page-shell">
@@ -67,71 +72,51 @@
     </section>
 
     <!-- 01 / Selected Works Index -->
-    <section id="index" class="section-band" aria-labelledby="works-heading">
+    <section id="index" class="section-band" data-label="01 / INDEX" aria-labelledby="works-heading">
       <div class="grid-12 section-header-grid">
         <span class="section-num mono">01 / INDEX</span>
         <div class="section-title-wrap">
           <h2 id="works-heading" class="section-title">Selected Works</h2>
         </div>
-        <p class="section-note">Select any row to open its technical spread, specifications, and figures.</p>
+        <p class="section-note">Select any row to open the interactive folio or standalone spread.</p>
       </div>
 
       <div class="grid-12 works-layout">
         <div class="works-table-col">
-          <div class="index-head" aria-hidden="true">
-            <span>No.</span>
-            <span>System</span>
-            <span>Domain / Stack</span>
-            <span style="text-align: right;">Year</span>
-            <span></span>
+          <div class="index-toolbar" aria-label="Filter and sort works">
+            <div class="index-filters" role="group" aria-label="Domain filter">
+              <button class="filter-tab is-active" type="button" data-filter="all">All (06)</button>
+              <button class="filter-tab" type="button" data-filter="apple">Apple</button>
+              <button class="filter-tab" type="button" data-filter="systems">Systems</button>
+              <button class="filter-tab" type="button" data-filter="ai">AI / Vision</button>
+            </div>
+            <div class="index-sorts" role="group" aria-label="Sort order">
+              <button class="filter-tab is-active" type="button" data-sort="order">Order</button>
+              <button class="filter-tab" type="button" data-sort="year">Year</button>
+            </div>
           </div>
 
-          <a class="index-row is-previewed" href="projects/notover.html" data-preview="assets/notover-routing.svg" data-fit="contain" data-caption="Fig. 01 — NotOver Zero-VM ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal routing.">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>01</span>
-            <span class="row-title">NotOver</span>
-            <span class="row-domain">Swift 6 / Wine ARM64EC / DXMT</span>
-            <span class="row-year">2026</span>
-            <span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
+          <div class="index-head" aria-hidden="true">
+            <span>No.</span><span>System</span><span>Domain / Stack</span><span style="text-align: right;">Year</span><span></span>
+          </div>
 
-          <a class="index-row" href="projects/stereopose-6d.html" data-preview="assets/stereopose-preview.png" data-caption="Fig. 01 — StereoPose 6D continuous SO(3) rotation estimation pipeline.">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>02</span>
-            <span class="row-title">StereoPose 6D</span>
-            <span class="row-domain">Python / PyTorch / SO(3)</span>
-            <span class="row-year">2025</span>
-            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          <a class="index-row is-previewed" href="projects/notover.html" data-slug="notover" data-order="1" data-year="2026" data-category="systems apple" data-preview="assets/notover-routing.svg">
+            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>01</span><span class="row-title">NotOver</span><span class="row-domain">Swift 6 / Wine ARM64EC / DXMT</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
           </a>
-
-          <a class="index-row" href="projects/bettergitgraph.html" data-preview="assets/bettergitgraph-preview.jpeg" data-caption="Fig. 01 — BetterGitGraph topological DAG visualizer in VS Code.">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>03</span>
-            <span class="row-title">BetterGitGraph</span>
-            <span class="row-domain">TypeScript / VS Code API</span>
-            <span class="row-year">2026</span>
-            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          <a class="index-row" href="projects/stereopose-6d.html" data-slug="stereopose-6d" data-order="2" data-year="2025" data-category="ai" data-preview="assets/stereopose-preview.png">
+            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>02</span><span class="row-title">StereoPose 6D</span><span class="row-domain">Python / PyTorch / SO(3)</span><span class="row-year">2025</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
           </a>
-
-          <a class="index-row" href="projects/ai-tl.html" data-preview="assets/translate-preview.png" data-caption="Fig. 01 — AI-TL multi-frame OCR, inpainting, and LLM routing pipeline.">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>04</span>
-            <span class="row-title">AI-TL</span>
-            <span class="row-domain">Python / OCR / LLM Routing</span>
-            <span class="row-year">&mdash;</span>
-            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          <a class="index-row" href="projects/bettergitgraph.html" data-slug="bettergitgraph" data-order="3" data-year="2026" data-category="systems" data-preview="assets/bettergitgraph-preview.jpeg">
+            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>03</span><span class="row-title">BetterGitGraph</span><span class="row-domain">TypeScript / VS Code API</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
           </a>
-
-          <a class="index-row" href="projects/hapticle.html" data-preview="assets/hapticle-preview.png" data-caption="Fig. 01 — Hapticle 120Hz CADisplayLink and CoreHaptics waveform engine.">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>05</span>
-            <span class="row-title">Hapticle</span>
-            <span class="row-domain">Swift 6 / CoreHaptics / watchOS</span>
-            <span class="row-year">2026</span>
-            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          <a class="index-row" href="projects/ai-tl.html" data-slug="ai-tl" data-order="4" data-year="0" data-category="ai" data-preview="assets/translate-preview.png">
+            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>04</span><span class="row-title">AI-TL</span><span class="row-domain">Python / OCR / LLM Routing</span><span class="row-year">&mdash;</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
           </a>
-
-          <a class="index-row" href="projects/reefora.html" data-preview="assets/reefora-preview.png" data-caption="Fig. 01 — Reefora 2.5D marine restoration sandbox backed by EcoEngine.">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>06</span>
-            <span class="row-title">Reefora</span>
-            <span class="row-domain">Swift 6 / SwiftData / EcoEngine</span>
-            <span class="row-year">2026</span>
-            <span class="row-arrow" aria-hidden="true">&#8599;</span>
+          <a class="index-row" href="projects/hapticle.html" data-slug="hapticle" data-order="5" data-year="2026" data-category="apple" data-preview="assets/hapticle-preview.png">
+            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>05</span><span class="row-title">Hapticle</span><span class="row-domain">Swift 6 / CoreHaptics / watchOS</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="index-row" href="projects/reefora.html" data-slug="reefora" data-order="6" data-year="2026" data-category="apple" data-preview="assets/reefora-preview.png">
+            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>06</span><span class="row-title">Reefora</span><span class="row-domain">Swift 6 / SwiftData / EcoEngine</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
           </a>
         </div>
 
@@ -140,12 +125,16 @@
             <img id="indexPreviewImg" src="assets/notover-routing.svg" alt="Selected system preview" loading="eager" />
           </div>
           <p id="indexPreviewCaption" class="preview-caption">Fig. 01 — NotOver Zero-VM ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal routing.</p>
+          <div class="preview-tabs">
+            <span id="previewFigCount">01 // FIG. 01/02</span>
+            <div id="previewFigTabs" class="preview-tab-group" aria-label="Switch preview figure"></div>
+          </div>
         </aside>
       </div>
     </section>
 
     <!-- 02 / Apple Developer Academy -->
-    <section id="academy" class="section-band" aria-labelledby="academy-heading">
+    <section id="academy" class="section-band" data-label="02 / LEADERSHIP" aria-labelledby="academy-heading">
       <div class="grid-12 section-header-grid">
         <span class="section-num mono">02 / LEADERSHIP</span>
         <div class="section-title-wrap">
@@ -173,21 +162,9 @@
       </div>
 
       <div class="grid-12 pillar-grid">
-        <article class="pillar-cell">
-          <p class="pillar-code">PILLAR 01 // CBL</p>
-          <h3 class="pillar-heading">Challenge-Based Learning</h3>
-          <p class="pillar-copy">Iterative progression through Engage (problem framing), Investigate (user research and technical feasibility spikes), and Act (shipped native Apple platform software).</p>
-        </article>
-        <article class="pillar-cell">
-          <p class="pillar-code">PILLAR 02 // SPEC</p>
-          <h3 class="pillar-heading">Spec-Driven Architecture</h3>
-          <p class="pillar-copy">Guiding multicultural squads with structured Architecture Decision Records (ADRs), strict interface contracts, and automated TestFlight pipelines.</p>
-        </article>
-        <article class="pillar-cell">
-          <p class="pillar-code">PILLAR 03 // FIELD</p>
-          <h3 class="pillar-heading">Authentic Fieldwork</h3>
-          <p class="pillar-copy">Validating prototypes directly with end-users on site, including observational marine restoration studies with Living Seas biologists in Bali.</p>
-        </article>
+        <article class="pillar-cell"><p class="pillar-code">PILLAR 01 // CBL</p><h3 class="pillar-heading">Challenge-Based Learning</h3><p class="pillar-copy">Iterative progression through Engage (problem framing), Investigate (user research and technical feasibility spikes), and Act (shipped native Apple platform software).</p></article>
+        <article class="pillar-cell"><p class="pillar-code">PILLAR 02 // SPEC</p><h3 class="pillar-heading">Spec-Driven Architecture</h3><p class="pillar-copy">Guiding multicultural squads with structured Architecture Decision Records (ADRs), strict interface contracts, and automated TestFlight pipelines.</p></article>
+        <article class="pillar-cell"><p class="pillar-code">PILLAR 03 // FIELD</p><h3 class="pillar-heading">Authentic Fieldwork</h3><p class="pillar-copy">Validating prototypes directly with end-users on site, including observational marine restoration studies with Living Seas biologists in Bali.</p></article>
       </div>
 
       <div class="grid-12 editorial-strip">
@@ -203,7 +180,7 @@
     </section>
 
     <!-- 03 / Architectural Invariants -->
-    <section id="invariants" class="section-band" aria-labelledby="invariants-heading">
+    <section id="invariants" class="section-band" data-label="03 / DISCIPLINE" aria-labelledby="invariants-heading">
       <div class="grid-12 section-header-grid">
         <span class="section-num mono">03 / DISCIPLINE</span>
         <div class="section-title-wrap">
@@ -213,26 +190,14 @@
       </div>
 
       <div class="grid-12 pillar-grid" style="margin-top: 0;">
-        <article class="pillar-cell">
-          <p class="pillar-code">INVARIANT 01 // &lt; 300 LOC</p>
-          <h3 class="pillar-heading">Component Bounding</h3>
-          <p class="pillar-copy">Strict single-responsibility boundary. Any view, controller, or domain model exceeding 300 lines is decomposed into isolated, testable subcomponents.</p>
-        </article>
-        <article class="pillar-cell">
-          <p class="pillar-code">INVARIANT 02 // PRD &amp; ADR</p>
-          <h3 class="pillar-heading">Spec-Driven Architecture</h3>
-          <p class="pillar-copy">No premature implementation. Architectural direction is grounded in PRDs, TDDs, and documented Architecture Decision Registers before committing code.</p>
-        </article>
-        <article class="pillar-cell">
-          <p class="pillar-code">INVARIANT 03 // DISCOVERY</p>
-          <h3 class="pillar-heading">Empirical Field Validation</h3>
-          <p class="pillar-copy">Assumptions are verified against real users through structured interviews, observational field studies, and hands-on prototype testing before release.</p>
-        </article>
+        <article class="pillar-cell"><p class="pillar-code">INVARIANT 01 // &lt; 300 LOC</p><h3 class="pillar-heading">Component Bounding</h3><p class="pillar-copy">Strict single-responsibility boundary. Any view, controller, or domain model exceeding 300 lines is decomposed into isolated, testable subcomponents.</p></article>
+        <article class="pillar-cell"><p class="pillar-code">INVARIANT 02 // PRD &amp; ADR</p><h3 class="pillar-heading">Spec-Driven Architecture</h3><p class="pillar-copy">No premature implementation. Architectural direction is grounded in PRDs, TDDs, and documented Architecture Decision Registers before committing code.</p></article>
+        <article class="pillar-cell"><p class="pillar-code">INVARIANT 03 // DISCOVERY</p><h3 class="pillar-heading">Empirical Field Validation</h3><p class="pillar-copy">Assumptions are verified against real users through structured interviews, observational field studies, and hands-on prototype testing before release.</p></article>
       </div>
     </section>
 
     <!-- 04 / Profile & Colophon -->
-    <section id="about" class="section-band" aria-labelledby="about-heading">
+    <section id="about" class="section-band" data-label="04 / PROFILE" aria-labelledby="about-heading">
       <div class="grid-12 section-header-grid">
         <span class="section-num mono">04 / PROFILE</span>
         <div class="section-title-wrap">
@@ -278,6 +243,31 @@
     </div>
   </footer>
 
+  <div id="folioBackdrop" class="folio-backdrop" aria-hidden="true"></div>
+  <aside id="folioDrawer" class="folio-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="folioTitle">
+    <div class="folio-bar">
+      <div class="folio-bar-meta"><span class="status-dot" aria-hidden="true"></span><span id="folioCounter">FOLIO 01 / 06</span></div>
+      <div class="folio-bar-actions">
+        <button id="folioPrev" class="folio-btn" type="button">Prev [&#8592;]</button>
+        <button id="folioNext" class="folio-btn" type="button">Next [&#8594;]</button>
+        <button id="folioClose" class="folio-btn" type="button">Close [Esc]</button>
+      </div>
+    </div>
+    <div class="folio-scroll">
+      <h2 id="folioTitle" class="folio-title"></h2>
+      <div id="folioSpecs" class="folio-specs"></div>
+      <div class="folio-figure-wrap">
+        <div id="folioFigTabs" class="folio-fig-tabs"></div>
+        <div id="folioFigBox" class="folio-fig-box"><img id="folioFigImg" src="" alt="" /></div>
+        <p id="folioFigCaption" class="fig-caption"></p>
+      </div>
+      <div id="folioProse" class="folio-prose"></div>
+      <div id="folioLinks" class="folio-links"></div>
+    </div>
+  </aside>
+
+  <script src="js/folio-data.js"></script>
+  <script src="js/folio-drawer.js"></script>
   <script src="js/monograph.js"></script>
 </body>
 </html>

@@ -94,10 +94,51 @@
 }
 
 /* Atelier Archival Plate Catalog (art.html) */
+.atelier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.atelier-mode-group {
+  display: inline-flex;
+  gap: 1.25rem;
+}
+
+.atelier-mode-btn {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.25rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.atelier-mode-btn.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--accent-seal);
+}
+
 .plate-grid {
   padding-block: 2.5rem 4rem;
   border-bottom: 1px solid var(--rule);
   row-gap: 2.5rem;
+}
+
+.plate-grid.is-stream .plate-card {
+  grid-column: 3 / 11;
+}
+
+.plate-grid.is-stream .plate-trigger {
+  aspect-ratio: 16 / 10;
 }
 
 .plate-card {
@@ -173,6 +214,11 @@
   cursor: pointer;
 }
 
+.plate-dialog-actions {
+  display: inline-flex;
+  gap: 0.5rem;
+}
+
 .plate-dialog img {
   max-height: 74vh;
   width: auto;
@@ -195,7 +241,8 @@
     border-bottom: 1px solid var(--rule);
   }
 
-  .plate-card {
+  .plate-card,
+  .plate-grid.is-stream .plate-card {
     grid-column: span 6;
   }
 }

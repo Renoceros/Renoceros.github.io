@@ -1,0 +1,212 @@
+/* ==========================================================================
+   THE TECHNICAL MONOGRAPH — styles/drawer.css
+   In-Page Split Folio Drawer (50/50 Editorial Web Experience)
+   Zero border-radius, zero box-shadow, zero blur, 1px hairline structure
+   ========================================================================== */
+
+.folio-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: rgba(10, 10, 10, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-editorial);
+}
+
+.folio-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folio-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(820px, 100vw);
+  z-index: 100;
+  background-color: var(--bg);
+  border-left: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform var(--dur-base) var(--ease-editorial);
+}
+
+.folio-drawer.is-open {
+  transform: translateX(0);
+}
+
+.folio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 60px;
+  padding: 0.75rem clamp(1.25rem, 3vw, 2.25rem);
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--bg);
+}
+
+.folio-bar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.folio-bar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.folio-btn {
+  background: none;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-editorial),
+              background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.folio-btn:hover {
+  border-color: var(--ink);
+  background-color: var(--bg-hover);
+}
+
+.folio-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2.25rem) 3rem;
+}
+
+.folio-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+
+.folio-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 2rem;
+}
+
+.folio-spec-cell {
+  padding: 0.75rem 0.85rem 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.folio-spec-cell:nth-child(even) {
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--rule);
+}
+
+.folio-spec-cell:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+.folio-figure-wrap {
+  margin-bottom: 2rem;
+}
+
+.folio-fig-tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.folio-fig-tab {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  padding: 0.35rem 0;
+  margin-bottom: -1px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-editorial),
+              border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.folio-fig-tab.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--accent-seal);
+}
+
+.folio-fig-box {
+  border: 1px solid var(--rule);
+  background-color: var(--bg-hover);
+  overflow: hidden;
+}
+
+.folio-fig-box.is-diagram {
+  background-color: var(--bg);
+  padding: 0.75rem;
+}
+
+.folio-fig-box img {
+  width: 100%;
+  height: auto;
+}
+
+.folio-prose {
+  max-width: 65ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  margin-bottom: 1.75rem;
+}
+
+.folio-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+body.folio-locked {
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  .folio-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .folio-spec-cell:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .folio-spec-cell:nth-last-child(-n+2) {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .folio-spec-cell:last-child {
+    border-bottom: 0;
+  }
+}
