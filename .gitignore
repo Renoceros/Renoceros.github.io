@@ -1,3 +1,5 @@
 /refrence/
 .DS_Store
 Thumbs.db
+/temp/
+*.heic
