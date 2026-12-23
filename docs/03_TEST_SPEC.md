@@ -26,7 +26,9 @@
 | `TC-002` | `NFR-005` | All source files saved | `1. Run wc -l across HTML, CSS, JS, and docs files.` | Every source file stays under `300` lines. | `Yes` |
 | `TC-003` | `NFR-002`, `REQ-014` | Local HTTP server running | `1. Fetch all 8 HTML pages and all local href/src assets.` | Every URL returns `HTTP 200` with zero missing files. | `Yes` |
 | `TC-004` | `REQ-013`, `REQ-017` | `index.html` open in browser | `1. Hover or focus each Selected Works row. 2. Press I, D, N, A, V, C.` | Preview updates on hover; shortcuts navigate to target targets. | `Manual` |
-| `TC-005` | `REQ-021` | `art.html` open in browser | `1. Click Plate 01. 2. Press ArrowRight. 3. Press Escape.` | Dialog opens full-res plate, steps to Plate 02, and closes. | `Manual` |
+| `TC-005` | `REQ-021`, `REQ-025` | `art.html` open in browser | `1. Toggle Grid/Stream. 2. Open Plate 01. 3. Press ArrowRight and Escape.` | Layout switches cleanly; dialog steps plates and closes. | `Manual` |
+| `TC-006` | `REQ-022` | `index.html` open in browser | `1. Click 01 NotOver. 2. Switch Fig tabs. 3. Press ArrowRight and Esc.` | Split Folio Drawer opens, steps to `02`, updates `#folio=`, and closes. | `Manual` |
+| `TC-007` | `REQ-023`, `REQ-024` | `index.html` open in browser | `1. Click Apple filter and Year sort. 2. Scroll down to Profile.` | Index filters/sorts rows; masthead progress rule and section label update. | `Manual` |
 
 ---
 
@@ -34,4 +36,4 @@
 
 | Run Date | Build / Commit | Suite Scope | Passed | Failed | Skipped | Known Blockers | Signed By |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
-| `2026-12-23` | `Working tree (pre-commit)` | `TC-001` (`Static`), `TC-002` (`LOC`), `TC-003` (`50 URLs`) | `3` | `0` | `0` | `TC-004, TC-005 pending interactive browser check` | `Agent` |
+| `2026-12-23` | `Working tree (pre-commit)` | `TC-001` (`Static`), `TC-002` (`LOC`), `TC-003` (`53 URLs`) | `3` | `0` | `0` | `TC-004..TC-007 pending interactive browser check` | `Agent` |

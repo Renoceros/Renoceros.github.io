@@ -83,3 +83,35 @@
 - **Context:** Legacy `index.html`, `style.css`, and `art.js` exceeded 300 LOC, and `robot.txt` duplicated `robots.txt`.
 - **Decision:** Split stylesheets and scripts into `< 300 LOC` files under `styles/` and `js/` and delete `robot.txt`.
 - **Consequences:** Every HTML, CSS, and JS file remains within the `< 300 LOC` maintainability threshold.
+
+### `D-010` — In-Page Split Folio Drawer Alongside Standalone Spreads
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §2`
+- **Context:** Static page transitions alone felt too print-heavy (20% web) and broke reading continuity in Selected Works.
+- **Decision:** Clicking a Selected Works row on `index.html` SHALL open an in-page Split Folio Drawer (`Prev`/`Next`, `Esc`, `#folio=` hash sync) linking to `projects/<slug>.html` permalinks.
+- **Consequences:** Standalone `projects/*.html` pages remain preserved for direct URLs and SEO while interactive browsing stays in context.
+
+### `D-011` — Grounded Editorial Web Instruments
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §2`
+- **Context:** Balancing magazine restraint with web interactivity requires purposeful archival controls without decorative bloat.
+- **Decision:** `index.html` SHALL provide Selected Works domain filter tabs, year sorting, multi-figure `[01][02]` preview switching, and a masthead live section/scroll progress indicator.
+- **Consequences:** All interactive controls render strictly as plain monospace text with `1px` rules and `#22461E` micro-signals.
+
+### `D-012` — 50/50 Mechanical Motion Calibration
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §1.2`
+- **Context:** Web responsiveness benefits from subtle spatial cues while avoiding spring physics, parallax, or cheap gimmicks.
+- **Decision:** Motion SHALL include `220ms cubic-bezier(0.22, 1, 0.36, 1)` drawer/filter transitions, `scaleX` hairline draws, and a passive `1px` scroll progress rule.
+- **Consequences:** `prefers-reduced-motion: reduce` disables all non-essential transitions and reveals immediately.
+
+### `D-013` — Atelier Grid / Stream View Toggle & Keyboard Reader
+- **Status:** `DECIDED` (`2026-12-23`)
+- **Deciders:** `User`, `Architecture`
+- **Affected Docs:** `01_SRS §3.1`, `02_SDD §2`
+- **Context:** The Atelier plate catalog needed richer web browsing while keeping strict `grayscale(100%)` archival discipline.
+- **Decision:** `art.html` SHALL retain `grayscale(100%)` defaults and add a `[ GRID ] / [ STREAM ]` layout toggle plus `Prev`/`Next` controls in the plate `<dialog>`.
+- **Consequences:** Visitors can browse plates as a 3-column contact sheet, single-column folio stream, or keyboard-driven plate viewer.

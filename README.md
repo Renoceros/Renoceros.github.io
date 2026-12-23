@@ -52,8 +52,11 @@ Renoceros.github.io/
 │   ├── hero.css
 │   ├── index-table.css
 │   ├── sections.css
-│   └── spreads.css
+│   ├── spreads.css
+│   └── drawer.css
 ├── js/                           # Vanilla JS interactions (< 300 LOC per file)
+│   ├── folio-data.js
+│   ├── folio-drawer.js
 │   ├── monograph.js
 │   └── atelier.js
 ├── docs/                         # Engineering documentation suite

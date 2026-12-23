@@ -76,6 +76,10 @@
 | `REQ-019` | The interface SHALL disable non-essential motion when `prefers-reduced-motion` equals `reduce`. | Media query | Test | `BASELINED` |
 | `REQ-020` | The site SHALL enforce light-only archival paper polarity (`#F7F7F5` canvas, `#D4D4D4` rules). | Page load | Inspection | `BASELINED` |
 | `REQ-021` | The Atelier page (`art.html`) SHALL render a 12-column Swiss archival plate grid with `0px` radius. | Navigation to `art.html` | Inspection | `BASELINED` |
+| `REQ-022` | Clicking a Selected Works row SHALL open an in-page Split Folio Drawer with `Prev`/`Next` and `Esc` close. | Row click | Test | `BASELINED` |
+| `REQ-023` | The Selected Works index SHALL filter rows by domain and sort rows by order or year. | Filter / sort click | Test | `BASELINED` |
+| `REQ-024` | The masthead SHALL display a `1px` `#22461E` scroll progress rule and live section indicator. | Page scroll | Test | `BASELINED` |
+| `REQ-025` | The Atelier page SHALL toggle between `Grid` and `Stream` views and step plates inside `<dialog>`. | Control click | Test | `BASELINED` |
 
 ### 3.2 External Interface Requirements
 - **User Interfaces:** Responsive 12-column web layout (`>= 320px` mobile to `1440px+` desktop), `1px solid` hairline rules, and `1px` `#22461E` focus outlines.
