@@ -44,12 +44,13 @@
 
 .hero-meta-col {
   grid-column: 10 / 13;
+  align-self: start;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   border-left: 1px solid var(--rule);
   padding-left: var(--gutter);
-  gap: 1.5rem;
+  gap: 1.35rem;
 }
 
 .meta-block-label {

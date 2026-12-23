@@ -19,9 +19,10 @@
   <link rel="stylesheet" href="styles/hero.css" />
   <link rel="stylesheet" href="styles/index-table.css" />
   <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/rooms.css" />
   <link rel="stylesheet" href="styles/drawer.css" />
 </head>
-<body>
+<body data-room="paper">
   <header class="masthead">
     <div class="page-shell masthead-inner">
       <div class="masthead-brand-group">
@@ -29,7 +30,7 @@
           <img src="icon.svg" alt="" width="14" height="33" />
           <span>Renoceros.</span>
         </a>
-        <span id="mastheadSection" class="masthead-section" aria-live="polite">01 / INDEX</span>
+        <span id="mastheadSection" class="masthead-section" aria-live="polite">00 / THRESHOLD</span>
       </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mastheadNav">Menu</button>
       <nav id="mastheadNav" class="masthead-nav" aria-label="Primary">
@@ -42,189 +43,161 @@
     <div class="masthead-progress" aria-hidden="true"></div>
   </header>
 
-  <main class="page-shell">
-    <!-- Hero / Colophon Statement -->
-    <section class="hero-colophon grid-12" aria-labelledby="hero-title">
-      <div class="hero-statement-col">
-        <p class="hero-kicker">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>ARCHIVAL EDITION 2026 // SYSTEMS &amp; PRODUCT ARCHITECTURE</span>
-        </p>
-        <h1 id="hero-title" class="hero-headline">Crafting systems, tools, and tactile experiences.</h1>
-        <p class="hero-lead">
-          Where rigorous engineering meets thoughtful product design. Engineering high-leverage developer tooling, mathematical simulation engines, and native Apple platform software grounded in modular domain architectures and disciplined delivery.
-        </p>
-      </div>
-      <aside class="hero-meta-col" aria-label="Colophon Metadata">
-        <div>
-          <p class="meta-block-label">Author</p>
-          <p class="meta-block-value">Moreno Kristovan (Renoceros)<br />Systems Engineer &amp; Architect</p>
+  <main>
+    <!-- ROOM 00: Archival Paper Threshold / Hero -->
+    <section class="room room--paper" data-room="paper" data-label="00 / THRESHOLD" aria-labelledby="hero-title" style="padding-top: clamp(4.5rem, 9vw, 8rem);">
+      <div class="page-shell grid-12">
+        <div class="hero-statement-col">
+          <p class="hero-kicker"><span class="status-dot" aria-hidden="true"></span><span>ARCHIVAL EDITION 2026 // TECHNICAL MONOGRAPH</span></p>
+          <h1 id="hero-title" class="hero-headline">Crafting systems, tools, and tactile experiences.</h1>
+          <p class="hero-lead">Where rigorous engineering meets thoughtful product design. Building high-leverage developer tooling, mathematical simulation engines, and native Apple platform software.</p>
         </div>
-        <div>
-          <p class="meta-block-label">Location &amp; Incubation</p>
-          <p class="meta-block-value">Denpasar, Bali, Indonesia<br />Apple Developer Academy Graduate</p>
-        </div>
-        <div>
-          <p class="meta-block-label">Document</p>
-          <a class="inline-action" href="assets/Moreno_Kristovan_CV.pdf" download="Moreno_Kristovan_CV.pdf">Download CV (PDF) &#8599;</a>
-        </div>
-      </aside>
-    </section>
-
-    <!-- 01 / Selected Works Index -->
-    <section id="index" class="section-band" data-label="01 / INDEX" aria-labelledby="works-heading">
-      <div class="grid-12 section-header-grid">
-        <span class="section-num mono">01 / INDEX</span>
-        <div class="section-title-wrap">
-          <h2 id="works-heading" class="section-title">Selected Works</h2>
-        </div>
-        <p class="section-note">Select any row to open the interactive folio or standalone spread.</p>
-      </div>
-
-      <div class="grid-12 works-layout">
-        <div class="works-table-col">
-          <div class="index-toolbar" aria-label="Filter and sort works">
-            <div class="index-filters" role="group" aria-label="Domain filter">
-              <button class="filter-tab is-active" type="button" data-filter="all">All (06)</button>
-              <button class="filter-tab" type="button" data-filter="apple">Apple</button>
-              <button class="filter-tab" type="button" data-filter="systems">Systems</button>
-              <button class="filter-tab" type="button" data-filter="ai">AI / Vision</button>
-            </div>
-            <div class="index-sorts" role="group" aria-label="Sort order">
-              <button class="filter-tab is-active" type="button" data-sort="order">Order</button>
-              <button class="filter-tab" type="button" data-sort="year">Year</button>
-            </div>
+        <aside class="hero-meta-col" aria-label="Colophon Metadata">
+          <div class="garment-tag">
+            <div class="garment-tag-head"><span>EDITION 2026</span><span>BALI, ID</span></div>
+            <div>AUTHOR: MORENO KRISTOVAN<br />PRACTICE: APPLE PLATFORMS / TOOLING<br />STATUS: ACADEMY GRADUATE</div>
           </div>
-
-          <div class="index-head" aria-hidden="true">
-            <span>No.</span><span>System</span><span>Domain / Stack</span><span style="text-align: right;">Year</span><span></span>
-          </div>
-
-          <a class="index-row is-previewed" href="projects/notover.html" data-slug="notover" data-order="1" data-year="2026" data-category="systems apple" data-preview="assets/notover-routing.svg">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>01</span><span class="row-title">NotOver</span><span class="row-domain">Swift 6 / Wine ARM64EC / DXMT</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-          <a class="index-row" href="projects/stereopose-6d.html" data-slug="stereopose-6d" data-order="2" data-year="2025" data-category="ai" data-preview="assets/stereopose-preview.png">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>02</span><span class="row-title">StereoPose 6D</span><span class="row-domain">Python / PyTorch / SO(3)</span><span class="row-year">2025</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-          <a class="index-row" href="projects/bettergitgraph.html" data-slug="bettergitgraph" data-order="3" data-year="2026" data-category="systems" data-preview="assets/bettergitgraph-preview.jpeg">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>03</span><span class="row-title">BetterGitGraph</span><span class="row-domain">TypeScript / VS Code API</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-          <a class="index-row" href="projects/ai-tl.html" data-slug="ai-tl" data-order="4" data-year="0" data-category="ai" data-preview="assets/translate-preview.png">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>04</span><span class="row-title">AI-TL</span><span class="row-domain">Python / OCR / LLM Routing</span><span class="row-year">&mdash;</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-          <a class="index-row" href="projects/hapticle.html" data-slug="hapticle" data-order="5" data-year="2026" data-category="apple" data-preview="assets/hapticle-preview.png">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>05</span><span class="row-title">Hapticle</span><span class="row-domain">Swift 6 / CoreHaptics / watchOS</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-          <a class="index-row" href="projects/reefora.html" data-slug="reefora" data-order="6" data-year="2026" data-category="apple" data-preview="assets/reefora-preview.png">
-            <span class="row-id"><span class="row-dot" aria-hidden="true"></span>06</span><span class="row-title">Reefora</span><span class="row-domain">Swift 6 / SwiftData / EcoEngine</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
-
-        <aside class="works-preview-col" aria-label="Selected System Preview">
-          <div class="preview-frame is-contain">
-            <img id="indexPreviewImg" src="assets/notover-routing.svg" alt="Selected system preview" loading="eager" />
-          </div>
-          <p id="indexPreviewCaption" class="preview-caption">Fig. 01 — NotOver Zero-VM ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal routing.</p>
-          <div class="preview-tabs">
-            <span id="previewFigCount">01 // FIG. 01/02</span>
-            <div id="previewFigTabs" class="preview-tab-group" aria-label="Switch preview figure"></div>
+          <div>
+            <a class="inline-action" href="assets/Moreno_Kristovan_CV.pdf" download="Moreno_Kristovan_CV.pdf">Download CV (PDF) &#8599;</a>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 02 / Apple Developer Academy -->
-    <section id="academy" class="section-band" data-label="02 / LEADERSHIP" aria-labelledby="academy-heading">
-      <div class="grid-12 section-header-grid">
-        <span class="section-num mono">02 / LEADERSHIP</span>
-        <div class="section-title-wrap">
-          <h2 id="academy-heading" class="section-title">Apple Developer Academy</h2>
+    <!-- THRESHOLD I: Architectural Frosted Glass-Block Corridor (WebGL) -->
+    <div class="threshold-bleed" aria-hidden="true">
+      <canvas class="textile-veil" data-mode="0.0"></canvas>
+    </div>
+
+    <!-- ROOM 01: Raw Linen — Selected Works Index -->
+    <section id="index" class="room room--linen section-band" data-room="linen" data-label="01 / INDEX" aria-labelledby="works-heading">
+      <div class="page-shell">
+        <div class="grid-12 section-header-grid">
+          <div class="section-header-left">
+            <span class="section-num">01 / INDEX</span>
+            <h2 id="works-heading" class="section-title">Selected Works</h2>
+          </div>
+          <p class="section-note">Select any row to open the interactive folio or standalone spread.</p>
         </div>
-        <p class="section-note">Cohort 2026 @ BINUS Bali. Challenge-Based Learning and multi-disciplinary pod leadership.</p>
-      </div>
-
-      <div class="grid-12">
-        <div class="academy-summary">
-          <p>
-            Directed end-to-end technical architecture, sprint orchestration, and code review across multi-disciplinary engineering pods of up to 6 developers (software engineers, UI/UX designers, and domain researchers). Managed multicultural pods spanning talent across Central Asia (Uzbekistan), East Africa (Kenya), South Asia (India), Australia, and Indonesia.
-          </p>
-          <p>
-            Established spec-driven component contracts (&lt;300 LOC per file) and authored formal Architecture Decision Records (ADRs) to align technical decisions across engineering and design. Standardized automated TestFlight delivery pipelines and interface boundaries, eliminating cross-functional blockers under disciplined 2-week sprint constraints.
-          </p>
+        <div class="grid-12 works-layout">
+          <div class="works-table-col">
+            <div class="index-toolbar" aria-label="Filter and sort works">
+              <div class="index-filters" role="group" aria-label="Domain filter">
+                <button class="filter-tab is-active" type="button" data-filter="all">All (06)</button>
+                <button class="filter-tab" type="button" data-filter="apple">Apple</button>
+                <button class="filter-tab" type="button" data-filter="systems">Systems</button>
+                <button class="filter-tab" type="button" data-filter="ai">AI / Vision</button>
+              </div>
+              <div class="index-sorts" role="group" aria-label="Sort order">
+                <button class="filter-tab is-active" type="button" data-sort="order">Order</button>
+                <button class="filter-tab" type="button" data-sort="year">Year</button>
+              </div>
+            </div>
+            <div class="index-head" aria-hidden="true"><span>No.</span><span>System</span><span>Domain / Stack</span><span style="text-align: right;">Year</span><span></span></div>
+            <a class="index-row is-previewed" href="projects/notover.html" data-slug="notover" data-order="1" data-year="2026" data-category="systems apple" data-preview="assets/notover-schematic.svg">
+              <span class="row-id"><span class="row-dot" aria-hidden="true"></span>01</span><span class="row-title">NotOver</span><span class="row-domain">Swift 6 / Wine ARM64EC / DXMT</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="index-row" href="projects/stereopose-6d.html" data-slug="stereopose-6d" data-order="2" data-year="2025" data-category="ai" data-preview="assets/stereopose-preview.png">
+              <span class="row-id"><span class="row-dot" aria-hidden="true"></span>02</span><span class="row-title">StereoPose 6D</span><span class="row-domain">Python / PyTorch / SO(3)</span><span class="row-year">2025</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="index-row" href="projects/bettergitgraph.html" data-slug="bettergitgraph" data-order="3" data-year="2026" data-category="systems" data-preview="assets/bettergitgraph-preview.jpeg">
+              <span class="row-id"><span class="row-dot" aria-hidden="true"></span>03</span><span class="row-title">BetterGitGraph</span><span class="row-domain">TypeScript / VS Code API</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="index-row" href="projects/ai-tl.html" data-slug="ai-tl" data-order="4" data-year="0" data-category="ai" data-preview="assets/translate-preview.png">
+              <span class="row-id"><span class="row-dot" aria-hidden="true"></span>04</span><span class="row-title">AI-TL</span><span class="row-domain">Python / OCR / LLM Routing</span><span class="row-year">ACTIVE</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="index-row" href="projects/hapticle.html" data-slug="hapticle" data-order="5" data-year="2026" data-category="apple" data-preview="assets/hapticle-preview.png">
+              <span class="row-id"><span class="row-dot" aria-hidden="true"></span>05</span><span class="row-title">Hapticle</span><span class="row-domain">Swift 6 / CoreHaptics / watchOS</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+            <a class="index-row" href="projects/reefora.html" data-slug="reefora" data-order="6" data-year="2026" data-category="apple" data-preview="assets/reefora-preview.png">
+              <span class="row-id"><span class="row-dot" aria-hidden="true"></span>06</span><span class="row-title">Reefora</span><span class="row-domain">Swift 6 / SwiftData / EcoEngine</span><span class="row-year">2026</span><span class="row-arrow" aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+          <aside class="works-preview-col" aria-label="Selected System Preview">
+            <div class="preview-frame is-contain"><img id="indexPreviewImg" src="assets/notover-schematic.svg" alt="Selected system preview" loading="eager" /></div>
+            <p id="indexPreviewCaption" class="preview-caption">Plate 01.1 — Zero-VM ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal stack.</p>
+            <div class="preview-tabs"><span id="previewFigCount">PLATE 01.1 // 3 TOTAL</span><div id="previewFigTabs" class="preview-tab-group" aria-label="Switch preview figure"></div></div>
+          </aside>
         </div>
-
-        <div class="academy-metrics">
-          <div class="spec-table-row"><span class="spec-key">Program</span><span class="spec-val">Apple Developer Academy @ BINUS Bali (Cohort 2026)</span></div>
-          <div class="spec-table-row"><span class="spec-key">Incubation</span><span class="spec-val">10 Months / 8 Challenge Sprints</span></div>
-          <div class="spec-table-row"><span class="spec-key">Leadership</span><span class="spec-val">Technical Product Lead &amp; Systems Architect (Up to 6-Dev Pods)</span></div>
-          <div class="spec-table-row"><span class="spec-key">Field Partner</span><span class="spec-val">Living Seas Bali (Marine Restoration Research)</span></div>
-        </div>
-      </div>
-
-      <div class="grid-12 pillar-grid">
-        <article class="pillar-cell"><p class="pillar-code">PILLAR 01 // CBL</p><h3 class="pillar-heading">Challenge-Based Learning</h3><p class="pillar-copy">Iterative progression through Engage (problem framing), Investigate (user research and technical feasibility spikes), and Act (shipped native Apple platform software).</p></article>
-        <article class="pillar-cell"><p class="pillar-code">PILLAR 02 // SPEC</p><h3 class="pillar-heading">Spec-Driven Architecture</h3><p class="pillar-copy">Guiding multicultural squads with structured Architecture Decision Records (ADRs), strict interface contracts, and automated TestFlight pipelines.</p></article>
-        <article class="pillar-cell"><p class="pillar-code">PILLAR 03 // FIELD</p><h3 class="pillar-heading">Authentic Fieldwork</h3><p class="pillar-copy">Validating prototypes directly with end-users on site, including observational marine restoration studies with Living Seas biologists in Bali.</p></article>
-      </div>
-
-      <div class="grid-12 editorial-strip">
-        <figure class="editorial-figure">
-          <div class="editorial-img-box"><img src="assets/me/IMG_7080.jpg" alt="Moreno Kristovan holding Apple Developer Academy Certificate of Completion" loading="lazy" /></div>
-          <figcaption class="editorial-caption">Fig. 01 — Certificate of Completion, Apple Developer Academy @ BINUS Bali, Cohort 2026.</figcaption>
-        </figure>
-        <figure class="editorial-figure">
-          <div class="editorial-img-box"><img src="assets/me/BNB09531-compressed.JPG" alt="Moreno Kristovan testing mobile hardware in studio" loading="lazy" /></div>
-          <figcaption class="editorial-caption">Fig. 02 — Device verification and sprint review inside the Academy studio, Bali.</figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- 03 / Architectural Invariants -->
-    <section id="invariants" class="section-band" data-label="03 / DISCIPLINE" aria-labelledby="invariants-heading">
-      <div class="grid-12 section-header-grid">
-        <span class="section-num mono">03 / DISCIPLINE</span>
-        <div class="section-title-wrap">
-          <h2 id="invariants-heading" class="section-title">Architectural Invariants</h2>
+    <!-- ROOM 02: Monolithic Obsidian — Apple Developer Academy -->
+    <section id="academy" class="room room--obsidian section-band" data-room="obsidian" data-label="02 / LEADERSHIP" aria-labelledby="academy-heading">
+      <div class="page-shell grid-12">
+        <div class="sticky-spine">
+          <p class="sticky-kicker">02 / LEADERSHIP</p>
+          <h2 id="academy-heading" class="sticky-title">Apple Developer Academy</h2>
+          <p class="sticky-copy">
+            Led multicultural engineering pods of up to 6 developers across Uzbekistan, Kenya, India, Australia, and Indonesia over 10 months at BINUS Bali, aligning design, research, and TestFlight delivery under 2-week challenge sprints.
+          </p>
+          <p class="spine-meta">
+            COHORT: 2026 &middot; 10 MONTHS<br />
+            ROLE: POD LEAD &middot; BINUS BALI<br />
+            PARTNER: LIVING SEAS BALI
+          </p>
         </div>
-        <p class="section-note">Non-negotiable structural constraints enforced across every repository.</p>
-      </div>
-
-      <div class="grid-12 pillar-grid" style="margin-top: 0;">
-        <article class="pillar-cell"><p class="pillar-code">INVARIANT 01 // &lt; 300 LOC</p><h3 class="pillar-heading">Component Bounding</h3><p class="pillar-copy">Strict single-responsibility boundary. Any view, controller, or domain model exceeding 300 lines is decomposed into isolated, testable subcomponents.</p></article>
-        <article class="pillar-cell"><p class="pillar-code">INVARIANT 02 // PRD &amp; ADR</p><h3 class="pillar-heading">Spec-Driven Architecture</h3><p class="pillar-copy">No premature implementation. Architectural direction is grounded in PRDs, TDDs, and documented Architecture Decision Registers before committing code.</p></article>
-        <article class="pillar-cell"><p class="pillar-code">INVARIANT 03 // DISCOVERY</p><h3 class="pillar-heading">Empirical Field Validation</h3><p class="pillar-copy">Assumptions are verified against real users through structured interviews, observational field studies, and hands-on prototype testing before release.</p></article>
+        <div class="room-content-col">
+          <div class="monolith-list">
+            <article class="monolith-item"><span class="monolith-num">(01)</span><div><p class="monolith-code">PROGRAM // COHORT 2026</p><h3 class="monolith-title">Challenge-Based Learning</h3><p class="monolith-copy">Moved pods through Engage (problem framing), Investigate (user research and technical feasibility spikes), and Act (shipped native Apple platform software).</p></div></article>
+            <article class="monolith-item"><span class="monolith-num">(02)</span><div><p class="monolith-code">EXECUTION // 6-DEV PODS</p><h3 class="monolith-title">Cross-Border Squad Coordination</h3><p class="monolith-copy">Standardized automated TestFlight pipelines, sprint handoffs, and interface contracts to keep five nationalities shipping on schedule.</p></div></article>
+            <article class="monolith-item"><span class="monolith-num">(03)</span><div><p class="monolith-code">FIELD // LIVING SEAS BALI</p><h3 class="monolith-title">In-Situ Marine Validation</h3><p class="monolith-copy">Conducted observational restoration sprints directly alongside Living Seas biologists in Bali, grounding product scope in real operational conditions.</p></div></article>
+          </div>
+          <div class="grid-12 editorial-strip">
+            <figure class="editorial-figure" data-wipe>
+              <div class="editorial-img-box"><img src="assets/me/IMG_7080.jpg" alt="Moreno Kristovan holding Apple Developer Academy Certificate of Completion" loading="eager" /></div>
+              <figcaption class="editorial-caption">Plate I — Certificate of Completion, Apple Developer Academy @ BINUS Bali, 2026.</figcaption>
+            </figure>
+            <figure class="editorial-figure" data-wipe>
+              <div class="editorial-img-box"><img src="assets/me/BNB09531-compressed.JPG" alt="Moreno Kristovan verifying hardware inside the Academy studio" loading="eager" /></div>
+              <figcaption class="editorial-caption">Plate II — Studio hardware verification and sprint review, Bali.</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 04 / Profile & Colophon -->
-    <section id="about" class="section-band" data-label="04 / PROFILE" aria-labelledby="about-heading">
-      <div class="grid-12 section-header-grid">
-        <span class="section-num mono">04 / PROFILE</span>
-        <div class="section-title-wrap">
-          <h2 id="about-heading" class="section-title">Colophon &amp; Contact</h2>
-        </div>
-        <p class="section-note">Direct engineering specifications and archival correspondence channels.</p>
-      </div>
+    <!-- THRESHOLD II: Sheer WebGL Textile Drape Corridor -->
+    <div class="threshold-seam" aria-hidden="true">
+      <canvas class="textile-veil" data-mode="1.0"></canvas>
+    </div>
 
-      <div class="grid-12">
+    <!-- ROOM 03: Cold Concrete — 3-Column Architectural Plinths -->
+    <section id="invariants" class="room room--concrete section-band" data-room="concrete" data-label="03 / DISCIPLINE" aria-labelledby="invariants-heading">
+      <div class="page-shell">
+        <div class="grid-12 section-header-grid">
+          <div class="section-header-left">
+            <span class="section-num">03 / DISCIPLINE</span>
+            <h2 id="invariants-heading" class="section-title">Architectural Invariants</h2>
+          </div>
+          <p class="section-note">Three structural constraints enforced across every repository before code ships.</p>
+        </div>
+        <div class="grid-12 plinth-grid">
+          <article class="plinth-col"><span class="monolith-num">01</span><p class="monolith-code" style="margin-top: 1rem;">&lt; 300 LOC</p><h3 class="monolith-title">Component Bounding</h3><p class="monolith-copy">Strict single-responsibility boundary. Any view, controller, or domain model exceeding 300 lines is decomposed into isolated, testable subcomponents.</p></article>
+          <article class="plinth-col"><span class="monolith-num">02</span><p class="monolith-code" style="margin-top: 1rem;">PRD &amp; ADR</p><h3 class="monolith-title">Spec-Driven Architecture</h3><p class="monolith-copy">No premature implementation. Architectural direction is grounded in PRDs, TDDs, and documented Architecture Decision Registers before committing code.</p></article>
+          <article class="plinth-col"><span class="monolith-num">03</span><p class="monolith-code" style="margin-top: 1rem;">DISCOVERY</p><h3 class="monolith-title">Empirical Field Validation</h3><p class="monolith-copy">Assumptions are verified against real users through structured interviews, observational field studies, and hands-on prototype testing before release.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 04: Archival Paper — Colophon & Author Portrait -->
+    <section id="about" class="room room--paper section-band" data-room="paper" data-label="04 / PROFILE" aria-labelledby="about-heading">
+      <div class="page-shell grid-12">
         <div class="academy-summary">
-          <p>
-            Moreno Kristovan (Renoceros) is a Systems Engineer and Technical Product Architect focused on high-leverage developer tools, native Apple platform performance, and mathematical simulation software.
-          </p>
-          <p>
-            &ldquo;Disciplined systems engineering paired with thoughtful product design. Focused on high-leverage tools, native performance, and tactile craft.&rdquo;
-          </p>
-          <figure class="editorial-portrait">
-            <div class="editorial-img-box"><img src="assets/me/IMG_7554.jpg" alt="Editorial portrait of Moreno Kristovan in transit" loading="lazy" /></div>
-            <figcaption class="editorial-caption">Fig. 03 — Moreno Kristovan (Renoceros), in transit, 2026.</figcaption>
+          <p class="sticky-kicker">04 / PROFILE</p>
+          <h2 id="about-heading" class="sticky-title">Colophon &amp; Contact</h2>
+          <p>Moreno Kristovan (Renoceros) is a Systems Engineer and Technical Product Architect focused on native Apple platform performance, developer tools, and physical simulation software.</p>
+          <p>For inquiries, technical architecture reviews, or engineering collaborations, write directly below.</p>
+          <div class="garment-tag" style="margin-top: 0.75rem;">
+            <div class="garment-tag-head"><span>COLOPHON</span><span>SPECIFICATIONS</span></div>
+            <div>STACK: SWIFT 6 · TYPESCRIPT · PYTHON · C<br />DOMAINS: APPLE · TOOLING · 6DoF · PHYSICS<br />CONTACT: <a class="inline-action" href="mailto:morenokristophan@gmail.com">morenokristophan@gmail.com &#8599;</a></div>
+          </div>
+        </div>
+        <div class="room-content-col" style="grid-column: 7 / 13;">
+          <figure data-wipe>
+            <div class="editorial-img-box"><img src="assets/me/IMG_7554.jpg" alt="Editorial portrait of Moreno Kristovan in transit" loading="eager" /></div>
+            <figcaption class="editorial-caption">Plate III — Moreno Kristovan (Renoceros), in transit, 2026.</figcaption>
           </figure>
-        </div>
-
-        <div class="academy-metrics">
-          <div class="spec-table-row"><span class="spec-key">Languages</span><span class="spec-val">Swift 6 / TypeScript / Python / C</span></div>
-          <div class="spec-table-row"><span class="spec-key">Domains</span><span class="spec-val">Apple Platforms / Developer Tooling / 6DoF Vision / Physics</span></div>
-          <div class="spec-table-row"><span class="spec-key">Discipline</span><span class="spec-val">Spec-Driven ADRs / Apple HIG / Modular Design</span></div>
-          <div class="spec-table-row"><span class="spec-key">Direct Mail</span><span class="spec-val"><a class="inline-action" href="mailto:morenokristophan@gmail.com">morenokristophan@gmail.com &#8599;</a></span></div>
         </div>
       </div>
     </section>
@@ -232,10 +205,11 @@
 
   <footer class="page-shell site-footer grid-12">
     <div class="footer-left">
-      <p>&copy; 2026 Moreno Kristovan (Renoceros). The Technical Monograph.</p>
+      <p>&copy; 2026 Moreno Kristovan (Renoceros). The Technical Monograph v2.1.</p>
       <p>Keys: [I] Index &middot; [D] Academy &middot; [N] Invariants &middot; [A] About &middot; [V] Atelier &middot; [C] CV</p>
     </div>
     <div class="footer-links">
+      <a href="art.html">Atelier Plates &#8599;</a>
       <a href="https://github.com/Renoceros" target="_blank" rel="noopener">GitHub &#8599;</a>
       <a href="https://www.linkedin.com/in/moreno-kristovan/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
       <a href="mailto:morenokristophan@gmail.com">Email &#8599;</a>
@@ -269,5 +243,6 @@
   <script src="js/folio-data.js"></script>
   <script src="js/folio-drawer.js"></script>
   <script src="js/monograph.js"></script>
+  <script src="js/textile-veil.js"></script>
 </body>
 </html>

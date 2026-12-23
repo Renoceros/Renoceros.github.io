@@ -22,31 +22,45 @@
     });
   }
 
-  // 2. Passive 1px Masthead Scroll Progress Rule + Section Indicator
+  // 2. Passive 1px Masthead Scroll Progress, Room Theme & Wipe Reveals
   const progressBar = document.querySelector('.masthead-progress');
   const sectionLabel = document.getElementById('mastheadSection');
-  const updateProgress = () => {
+  const rooms = Array.from(document.querySelectorAll('[data-room]'));
+  const wipeTargets = Array.from(document.querySelectorAll('[data-wipe], .section-band'));
+
+  const revealVisible = () => {
+    const triggerY = window.innerHeight * 0.95;
+    wipeTargets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        if (el.hasAttribute('data-wipe')) el.classList.add('is-revealed');
+        if (el.classList.contains('section-band')) el.classList.add('is-inview');
+      }
+    });
+  };
+
+  const updateScrollTelemetry = () => {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
     if (progressBar) document.documentElement.style.setProperty('--scroll-progress', ratio.toFixed(4));
-  };
-  if (progressBar) {
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-  }
 
-  const bands = Array.from(document.querySelectorAll('.section-band[data-label]'));
-  if (bands.length > 0 && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-inview');
-          if (sectionLabel) sectionLabel.textContent = entry.target.getAttribute('data-label');
-        }
-      });
-    }, { threshold: 0.18 });
-    bands.forEach((band) => observer.observe(band));
-  }
+    if (rooms.length > 0) {
+      const anchorY = window.innerHeight * 0.36;
+      let current = rooms[0];
+      for (const room of rooms) {
+        if (room.getBoundingClientRect().top <= anchorY) current = room;
+      }
+      const roomName = current.getAttribute('data-room') || 'paper';
+      document.body.setAttribute('data-room', roomName);
+      if (sectionLabel && current.getAttribute('data-label')) {
+        sectionLabel.textContent = current.getAttribute('data-label');
+      }
+    }
+    revealVisible();
+  };
+
+  window.addEventListener('scroll', updateScrollTelemetry, { passive: true });
+  updateScrollTelemetry();
 
   // 3. Selected Works Preview + Multi-Figure Tabs + Domain Filter & Sort
   const tableCol = document.querySelector('.works-table-col');
@@ -64,7 +78,7 @@
     if (previewFrame) previewFrame.classList.toggle('is-contain', fig.fit === 'contain');
     if (previewImg.getAttribute('src') !== fig.src) previewImg.setAttribute('src', fig.src);
     previewCaption.textContent = fig.caption;
-    if (previewCount) previewCount.textContent = `${item.num} // FIG. 0${figIdx + 1}/0${item.figures.length}`;
+    if (previewCount) previewCount.textContent = `PLATE ${item.num}.${figIdx + 1} // ${item.figures.length} TOTAL`;
     if (previewTabs) {
       previewTabs.querySelectorAll('.filter-tab').forEach((btn, idx) => {
         btn.classList.toggle('is-active', idx === figIdx);

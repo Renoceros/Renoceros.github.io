@@ -1,0 +1,237 @@
+/* ==========================================================================
+   THE TECHNICAL MONOGRAPH — styles/rooms.css
+   v2.1 Exhibition Pacing: Monochrome Rooms, Sticky Spines, Plinths & Textile Veil
+   ========================================================================== */
+
+body {
+  transition: background-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
+}
+
+.masthead {
+  transition: background-color 420ms var(--ease-editorial), border-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
+}
+
+body[data-room="obsidian"] .masthead {
+  background-color: #111111;
+  border-bottom-color: #2B2B2B;
+  color: #F4F4F2;
+  --accent-seal: #6BA364;
+}
+
+body[data-room="obsidian"] .brand-mark { color: #F4F4F2; }
+body[data-room="obsidian"] .brand-mark img { filter: brightness(0) invert(1); }
+body[data-room="obsidian"] .masthead-section { color: #B8B8B4; border-left-color: #2B2B2B; }
+body[data-room="obsidian"] .nav-item-link { color: #B8B8B4; }
+body[data-room="obsidian"] .nav-item-link:hover { color: #FFFFFF; }
+
+.room {
+  width: 100%;
+  padding-block: clamp(6.5rem, 12vw, 11rem);
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+  scroll-margin-top: 104px;
+  transition: background-color 420ms var(--ease-editorial), color 420ms var(--ease-editorial);
+}
+
+.room--paper { background-color: #F7F7F5; color: #0A0A0A; }
+.room--linen { background-color: #EFEFED; color: #0A0A0A; padding-block: clamp(5rem, 9vw, 8rem); }
+.room--obsidian {
+  background-color: #111111;
+  color: #F4F4F2;
+  border-bottom-color: #2B2B2B;
+  --ink: #F4F4F2;
+  --ink-muted: #B0B0AC;
+  --rule: #2B2B2B;
+  --bg-hover: #1A1A1A;
+  --accent-seal: #6BA364;
+}
+.room--concrete {
+  background-color: #E6E6E3;
+  color: #0A0A0A;
+  --rule: #C6C6C1;
+  padding-top: clamp(7.5rem, 13vw, 11.5rem);
+  scroll-margin-top: 112px;
+}
+
+.sticky-spine {
+  grid-column: 1 / 6;
+  align-self: start;
+  position: sticky;
+  top: 96px;
+}
+
+.room-content-col { grid-column: 6 / 13; }
+
+.sticky-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+
+.sticky-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.4vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.sticky-copy {
+  max-width: 44ch;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+}
+
+/* Threshold I: Full-Width Architectural Glass-Block Corridor */
+.threshold-bleed {
+  position: relative;
+  width: 100%;
+  height: clamp(190px, 24vh, 260px);
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  background-color: #EFEFED;
+}
+
+.threshold-veil-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Threshold II: Sheer WebGL Fluted-Glass & Textile Drape Seam */
+.threshold-seam {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 25vh, 280px);
+  overflow: hidden;
+  background-color: #111111;
+}
+
+.spine-meta {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+/* Restrained Monograph Specimen Card (2 placements max) */
+.garment-tag {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  max-width: 360px;
+  border: 1px solid var(--rule);
+  background-color: var(--bg-hover);
+  padding: 0.9rem 1rem 0.9rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.garment-tag::before {
+  content: "";
+  position: absolute;
+  top: 0.95rem;
+  left: 0.45rem;
+  width: 2px;
+  height: 12px;
+  background-color: var(--accent-seal);
+}
+
+.garment-tag-head {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--rule);
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Obsidian Stacked Items */
+.monolith-list { border-top: 1px solid var(--rule); }
+.monolith-item {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: clamp(2rem, 3.8vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+  scroll-margin-top: 104px;
+}
+
+.monolith-num {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.4vw, 3rem);
+  line-height: 0.95;
+  color: var(--ink-muted);
+}
+
+.monolith-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.45rem;
+}
+
+.monolith-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  line-height: 1.08;
+  margin-bottom: 0.75rem;
+}
+
+.monolith-copy { max-width: 56ch; color: var(--ink-muted); line-height: 1.68; }
+
+/* Concrete 3-Column Architectural Plinth Grid (Room 03) */
+.plinth-grid {
+  margin-top: 3rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+
+.plinth-col {
+  grid-column: span 4;
+  padding: clamp(2rem, 4vw, 3.25rem) 1.5rem clamp(2rem, 4vw, 3.25rem) 0;
+  border-right: 1px solid var(--rule);
+}
+
+.plinth-col:not(:first-child) { padding-left: 1.5rem; }
+.plinth-col:last-child { border-right: 0; padding-right: 0; }
+
+/* Curtain Wipe Reveal */
+[data-wipe] {
+  clip-path: inset(0 0 12% 0);
+  opacity: 0.35;
+  transition: clip-path 520ms var(--ease-editorial), opacity 420ms var(--ease-editorial);
+}
+
+[data-wipe].is-revealed { clip-path: inset(0 0 0 0); opacity: 1; }
+
+@media (max-width: 959px) {
+  .sticky-spine, .room-content-col, .plinth-col { grid-column: 1 / -1; position: static; }
+  .sticky-spine { margin-bottom: 2.5rem; }
+  .plinth-col { border-right: 0; border-bottom: 1px solid var(--rule); padding: 2rem 0 !important; }
+  .plinth-col:last-child { border-bottom: 0; }
+  .monolith-item { grid-template-columns: 1fr; gap: 0.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wipe] { clip-path: none; opacity: 1; }
+}

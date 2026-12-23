@@ -19,8 +19,9 @@ window.FOLIO_CATALOG = [
       'Engineered as a strict-concurrency Swift 6 package (NotOverModels, NotOverPE, NotOverCore, NotOverRuntime, NotOverBridges) sharing core actors between the notover CLI and SwiftUI NotOver.app. Verified on Apple M5 hardware across synthetic probes, Rung 1 (Papers, Please), and Rung 3 (Overcooked! 2), with ordered multi-setup .notover recipes shipped in v0.3.0-m1.'
     ],
     figures: [
-      { src: 'assets/notover-routing.svg', caption: 'Fig. 01 — End-to-end ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal routing.', fit: 'contain' },
-      { src: 'assets/notover-modules.svg', caption: 'Fig. 02 — Swift 6 strict-concurrency module topology shared across CLI and SwiftUI.', fit: 'contain' }
+      { src: 'assets/notover-schematic.svg', caption: 'Plate 01.1 — Zero-VM ARM64EC CPU JIT and 1-hop DXMT / KosmicKrisp Metal stack.', fit: 'contain' },
+      { src: 'assets/notover-routing.svg', caption: 'Plate 01.2 — End-to-end CPU and Metal 4 translation topology.', fit: 'contain' },
+      { src: 'assets/notover-modules.svg', caption: 'Plate 01.3 — Swift 6 strict-concurrency module topology.', fit: 'contain' }
     ],
     links: [
       { label: 'GitHub Repository', href: 'https://github.com/Renoceros/NotOver' },
@@ -80,7 +81,7 @@ window.FOLIO_CATALOG = [
     title: 'AI-TL — Manga & Manhwa Localization Pipeline',
     role: 'Systems Author',
     stack: 'Python / OCR / Vision / LLM Routing',
-    year: '—',
+    year: 'Active',
     platform: 'Automated Localization & Typesetting',
     spreadUrl: 'projects/ai-tl.html',
     prose: [
